@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+
+    <title>Configurateur - Sertissage de conserve à domicile</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QYR8L4H4B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-8QYR8L4H4B');
+    </script>
+
+    <link rel="icon" type="image/x-icon" href="images/car.png">
+
+    <!-- Font Awesome -->
+    <link href="css/fonts.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,300,500,700,100' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700' rel='stylesheet' type='text/css'>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px 15px;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 25px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: #e74c3c;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .configurator {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 25px 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+
+        .products-list {
+            margin-bottom: 30px;
+        }
+
+        .product-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-info {
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .product-details {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .toggle-container {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .toggle-option {
+            flex: 1;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+        }
+
+        .toggle-option:hover {
+            border-color: #e74c3c;
+            transform: translateY(-1px);
+        }
+
+        .toggle-option.active {
+            background: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        .toggle-label {
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .toggle-option.active .toggle-label,
+        .toggle-option.active .toggle-price {
+            color: white;
+        }
+
+        .toggle-price {
+            font-size: 13px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .qty-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .qty-input {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 16px;
+            min-width: 60px;
+            text-align: center;
+            color: #333;
+            touch-action: manipulation;
+        }
+
+        .qty-input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            background: white;
+        }
+
+        .summary {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 4px solid #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .summary-title {
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .cart-items {
+            margin-bottom: 15px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 10px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .item-quantity {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .total-section {
+            border-top: 2px solid #e74c3c;
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        .total-boxes {
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .total-number {
+            color: #e74c3c;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .total-price {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .price-number {
+            color: #e74c3c;
+            font-size: 32px;
+            font-weight: bold;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 3px solid #e74c3c;
+            display: inline-block;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-reset {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-contact {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-contact:hover {
+            background: #c0392b;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .configurator {
+                padding: 20px 15px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Sertissage à Domicile</div>
+            <div class="title">Configurateur de commande</div>
+        </div>
+
+        <div class="configurator">
+            <h2 class="section-title">Sélectionnez vos boîtes</h2>
+
+            <div class="products-list" id="productsList">
+                <!-- Products will be generated by JavaScript -->
+            </div>
+
+            <div class="summary">
+                <h3 class="summary-title">Récapitulatif</h3>
+
+                <div class="cart-items" id="cartItems">
+                    <p class="empty-cart">Aucun article sélectionné</p>
+                </div>
+
+                <div class="total-section">
+                    <div class="total-boxes">
+                        Total : <span class="total-number" id="totalBoxes">0</span> boîte<span id="pluralS">s</span>
+                    </div>
+                    <div class="total-price">
+                        <span class="price-number" id="totalPrice">0,00€</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-reset" onclick="resetCart()">Réinitialiser</button>
+                <a href="tel:0624782424" class="btn btn-contact">
+                    <i class="icon icon-phone"></i> Contactez-moi
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <a href="index.html">← Retour au site principal</a>
+        </div>
+    </div>
+
+    <script>
+        // Product data with prices for mobile version
+        const products = [
+            {
+                id: '55-1-4',
+                name: '55 - 1/4',
+                height: '10 cm',
+                weight: '210 gr',
+                price: 0.80,
+                sealedPrice: 1.10
+            },
+            {
+                id: '73-1-6',
+                name: '73 - 1/6',
+                height: '4,1cm',
+                weight: '140 gr',
+                price: 0.60,
+                sealedPrice: 0.90
+            },
+            {
+                id: '73-1-2',
+                name: '73 - 1/2',
+                height: '11 cm',
+                weight: '425 gr',
+                price: 1.00,
+                sealedPrice: 1.30
+            },
+            {
+                id: '83-1-4',
+                name: '83 - 1/4',
+                height: '4,7 cm',
+                weight: '212 gr',
+                price: 0.60,
+                sealedPrice: 0.90
+            },
+            {
+                id: '83-1-3',
+                name: '83 - 1/3',
+                height: '6 cm',
+                weight: '280 gr',
+                price: 0.70,
+                sealedPrice: 1.00
+            },
+            {
+                id: '99-5-4',
+                name: '99 - 5/4',
+                height: '14,5 cm',
+                weight: '1060 gr',
+                price: 1.60,
+                sealedPrice: 2.10
+            },
+            {
+                id: '99-4-4',
+                name: '99 - 4/4',
+                height: '11,8 cm',
+                weight: '850 gr',
+                price: 1.30,
+                sealedPrice: 1.60
+            },
+            {
+                id: '99-1-2',
+                name: '99 - 1/2',
+                height: '6,4 cm',
+                weight: '425 gr',
+                price: 1.00,
+                sealedPrice: 1.30
+            },
+            {
+                id: '99-1-3',
+                name: '99 - 1/3',
+                height: '5,2 cm',
+                weight: '345 gr',
+                price: 0.80,
+                sealedPrice: 1.10
+            },
+            {
+                id: '100-7-5',
+                name: '100-7/5',
+                height: '16 cm',
+                weight: '1,2 kg',
+                price: 1.70,
+                sealedPrice: 2.20
+            }
+        ];
+
+        // Cart state
+        let cart = {};
+
+        // Initialize the configurator
+        function initConfigurator() {
+            renderProducts();
+            updateSummary();
+        }
+
+        // Render product list
+        function renderProducts() {
+            const list = document.getElementById('productsList');
+            list.innerHTML = '';
+
+            products.forEach(product => {
+                const item = createProductItem(product);
+                list.appendChild(item);
+            });
+        }
+
+        // Create a product item
+        function createProductItem(product) {
+            const cartItem = cart[product.id] || { quantity: 0, type: 'sertie_facile' };
+            const item = document.createElement('div');
+            item.className = 'product-item';
+            item.innerHTML = `
+                <div class="product-info">
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-details">${product.height} • ${product.weight}</div>
+                </div>
+
+                <div class="toggle-container">
+                    <div class="toggle-option ${cartItem.type === 'boite' ? 'active' : ''}" onclick="setProductType('${product.id}', 'boite')">
+                        <div class="toggle-label">Boîte</div>
+                        <div class="toggle-price">${formatPrice(product.price)}</div>
+                    </div>
+                    <div class="toggle-option ${cartItem.type === 'sertie' ? 'active' : ''}" onclick="setProductType('${product.id}', 'sertie')">
+                        <div class="toggle-label">Sertie</div>
+                        <div class="toggle-price">${formatPrice(product.sealedPrice)}</div>
+                    </div>
+                    <div class="toggle-option ${cartItem.type === 'sertie_facile' ? 'active' : ''}" onclick="setProductType('${product.id}', 'sertie_facile')">
+                        <div class="toggle-label">Sertie + OF</div>
+                        <div class="toggle-price">${formatPrice(product.sealedPrice + 0.10)}</div>
+                    </div>
+                </div>
+
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="changeQuantity('${product.id}', -1)" ${cartItem.quantity === 0 ? 'disabled' : ''}>−</button>
+                    <input type="number" class="qty-input" value="${cartItem.quantity}"
+                           onchange="setQuantity('${product.id}', this.value)"
+                           min="0" max="999" step="1">
+                    <button class="qty-btn" onclick="changeQuantity('${product.id}', 1)">+</button>
+                </div>
+            `;
+            return item;
+        }
+
+        // Set product type (boite, sertie, sertie_facile)
+        function setProductType(productId, type) {
+            if (!cart[productId]) {
+                cart[productId] = { quantity: 0, type: type };
+            } else {
+                cart[productId].type = type;
+            }
+
+            renderProducts();
+            updateSummary();
+        }
+
+        // Change product quantity
+        function changeQuantity(productId, change) {
+            if (!cart[productId]) {
+                cart[productId] = { quantity: 0, type: 'sertie_facile' };
+            }
+
+            cart[productId].quantity += change;
+
+            if (cart[productId].quantity <= 0) {
+                delete cart[productId];
+            }
+
+            renderProducts();
+            updateSummary();
+        }
+
+        // Set quantity directly from input
+        function setQuantity(productId, value) {
+            const quantity = parseInt(value) || 0;
+
+            if (quantity <= 0) {
+                delete cart[productId];
+            } else {
+                if (!cart[productId]) {
+                    cart[productId] = { quantity: quantity, type: 'sertie_facile' };
+                } else {
+                    cart[productId].quantity = quantity;
+                }
+            }
+
+            renderProducts();
+            updateSummary();
+        }
+
+        // Update summary
+        function updateSummary() {
+            const cartItems = document.getElementById('cartItems');
+            const totalBoxes = document.getElementById('totalBoxes');
+            const totalPrice = document.getElementById('totalPrice');
+            const pluralS = document.getElementById('pluralS');
+
+            // Clear cart items
+            cartItems.innerHTML = '';
+
+            let totalCount = 0;
+            let totalPriceValue = 0;
+            const cartKeys = Object.keys(cart);
+
+            if (cartKeys.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Aucun article sélectionné</p>';
+            } else {
+                cartKeys.forEach(productId => {
+                    const product = products.find(p => p.id === productId);
+                    const cartItem = cart[productId];
+
+                    if (product && cartItem.quantity > 0) {
+                        totalCount += cartItem.quantity;
+
+                        let itemPrice = 0;
+                        if (cartItem.type === 'boite') {
+                            itemPrice = product.price * cartItem.quantity;
+                        } else if (cartItem.type === 'sertie') {
+                            itemPrice = product.sealedPrice * cartItem.quantity;
+                        } else if (cartItem.type === 'sertie_facile') {
+                            itemPrice = (product.sealedPrice + 0.10) * cartItem.quantity;
+                        }
+
+                        totalPriceValue += itemPrice;
+
+                        const cartItemElement = document.createElement('div');
+                        cartItemElement.className = 'cart-item';
+                        cartItemElement.innerHTML = `
+                            <div class="item-name">${product.name}</div>
+                            <div class="item-quantity">×${cartItem.quantity}</div>
+                        `;
+                        cartItems.appendChild(cartItemElement);
+                    }
+                });
+            }
+
+            totalBoxes.textContent = totalCount;
+            totalPrice.textContent = formatPrice(totalPriceValue);
+            pluralS.textContent = totalCount <= 1 ? '' : 's';
+        }
+
+        // Format price for display
+        function formatPrice(price) {
+            return price.toFixed(2).replace('.', ',') + '€';
+        }
+
+        // Reset cart
+        function resetCart() {
+            cart = {};
+            renderProducts();
+            updateSummary();
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initConfigurator();
+        });
+    </script>
+</body>
+</html>
