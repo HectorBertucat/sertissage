@@ -360,6 +360,150 @@
             text-decoration: none;
         }
 
+        /* Banner Management */
+        .banner-manager {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 25px 20px;
+            margin-bottom: 20px;
+        }
+
+        .banner-toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .banner-toggle-label {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 54px;
+            height: 30px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 30px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        .switch input:checked + .slider {
+            background-color: #e74c3c;
+        }
+
+        .switch input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .banner-textarea {
+            width: 100%;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 15px;
+            resize: vertical;
+            min-height: 80px;
+            color: #333;
+            transition: border-color 0.3s;
+        }
+
+        .banner-textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+        }
+
+        .banner-preview {
+            background: linear-gradient(135deg, #c0392b, #e74c3c, #c0392b);
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.5;
+            border-radius: 12px;
+            margin: 15px 0;
+            display: none;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .banner-preview-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .btn-save-banner {
+            width: 100%;
+            padding: 14px 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-save-banner:hover {
+            background: #c0392b;
+        }
+
+        .btn-save-banner:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .save-feedback {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .save-feedback.success {
+            color: #27ae60;
+        }
+
+        .save-feedback.error {
+            color: #e74c3c;
+        }
+
         @media (max-width: 480px) {
             body {
                 padding: 10px;
@@ -373,12 +517,21 @@
                 padding: 20px 15px;
             }
 
+            .banner-manager {
+                padding: 20px 15px;
+            }
+
             .logo {
                 font-size: 20px;
             }
 
             .title {
                 font-size: 16px;
+            }
+
+            .banner-preview {
+                font-size: 13px;
+                padding: 10px 15px;
             }
         }
     </style>
@@ -389,6 +542,26 @@
         <div class="header">
             <div class="logo">Sertissage à Domicile</div>
             <div class="title">Configurateur de commande</div>
+        </div>
+
+        <div class="banner-manager">
+            <h2 class="section-title">Bandeau d'information</h2>
+
+            <div class="banner-toggle-container">
+                <span class="banner-toggle-label">Activer le bandeau</span>
+                <label class="switch">
+                    <input type="checkbox" id="bannerActive">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <textarea class="banner-textarea" id="bannerText" placeholder="Texte du bandeau..."></textarea>
+
+            <div class="banner-preview-label" id="previewLabel" style="display:none; margin-top:15px;">Apercu</div>
+            <div class="banner-preview" id="bannerPreview"></div>
+
+            <button class="btn-save-banner" id="saveBannerBtn" onclick="saveBanner()">Enregistrer</button>
+            <div class="save-feedback" id="saveFeedback"></div>
         </div>
 
         <div class="configurator">
@@ -679,9 +852,81 @@
             updateSummary();
         }
 
+        // Banner management
+        function loadBannerConfig() {
+            fetch('php/banner.php')
+                .then(function(r) { return r.json(); })
+                .then(function(config) {
+                    document.getElementById('bannerActive').checked = config.active;
+                    document.getElementById('bannerText').value = config.text || '';
+                    updateBannerPreview();
+                })
+                .catch(function() {});
+        }
+
+        function updateBannerPreview() {
+            var active = document.getElementById('bannerActive').checked;
+            var text = document.getElementById('bannerText').value.trim();
+            var preview = document.getElementById('bannerPreview');
+            var previewLabel = document.getElementById('previewLabel');
+
+            if (active && text) {
+                preview.textContent = text;
+                preview.style.display = 'block';
+                previewLabel.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+                previewLabel.style.display = 'none';
+            }
+        }
+
+        function saveBanner() {
+            var btn = document.getElementById('saveBannerBtn');
+            var feedback = document.getElementById('saveFeedback');
+            var config = {
+                active: document.getElementById('bannerActive').checked,
+                text: document.getElementById('bannerText').value.trim()
+            };
+
+            btn.disabled = true;
+            btn.textContent = 'Enregistrement...';
+            feedback.textContent = '';
+            feedback.className = 'save-feedback';
+
+            fetch('php/banner.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(config)
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    feedback.textContent = 'Bandeau enregistre avec succes !';
+                    feedback.className = 'save-feedback success';
+                } else {
+                    feedback.textContent = 'Erreur lors de l\'enregistrement.';
+                    feedback.className = 'save-feedback error';
+                }
+            })
+            .catch(function() {
+                feedback.textContent = 'Erreur de connexion au serveur.';
+                feedback.className = 'save-feedback error';
+            })
+            .finally(function() {
+                btn.disabled = false;
+                btn.textContent = 'Enregistrer';
+                setTimeout(function() { feedback.textContent = ''; }, 3000);
+            });
+        }
+
+        // Live preview updates
+        document.getElementById('bannerText').addEventListener('input', updateBannerPreview);
+        document.getElementById('bannerActive').addEventListener('change', updateBannerPreview);
+
         // Initialize when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
             initConfigurator();
+            loadBannerConfig();
         });
     </script>
 </body>

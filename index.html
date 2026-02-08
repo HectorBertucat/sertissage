@@ -680,6 +680,37 @@ a:focus {
   animation: fadeInUp 0.8s ease forwards;
 }
 
+/* Site Banner */
+.site-banner {
+    background: linear-gradient(135deg, #c0392b, #e74c3c, #c0392b);
+    color: white;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    display: none;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.site-banner .banner-text {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+    .site-banner {
+        font-size: 13px;
+        padding: 10px 15px;
+    }
+}
+
 /* Loading animation improvements */
 .sk-three-bounce {
   margin: 40px auto;
@@ -731,6 +762,11 @@ a:focus {
     
 </head>
 <body>
+    <!-- Site Banner -->
+    <div id="siteBanner" class="site-banner" role="alert">
+        <span class="banner-text"></span>
+    </div>
+
     <!-- Skip to main content link for accessibility -->
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
@@ -1815,11 +1851,32 @@ a:focus {
             }
         }
 
+        // Load and display banner
+        function loadBanner() {
+            fetch('php/banner.php')
+                .then(function(r) { return r.json(); })
+                .then(function(config) {
+                    if (config.active && config.text) {
+                        var banner = document.getElementById('siteBanner');
+                        banner.querySelector('.banner-text').textContent = config.text;
+                        banner.style.display = 'block';
+
+                        var bannerHeight = banner.offsetHeight;
+                        var navbar = document.querySelector('.navbar-fixed-top');
+                        if (navbar) {
+                            navbar.style.top = bannerHeight + 'px';
+                        }
+                    }
+                })
+                .catch(function() {});
+        }
+
         // Initialize when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
             initConfigurator();
             addProgressiveEnhancements();
             logPerformanceMetrics();
+            loadBanner();
         });
     </script>
 
