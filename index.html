@@ -3,11 +3,28 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="">
-    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Service professionnel de sertissage de conserves à domicile dans les Hautes-Pyrénées. Tarifs garantis, certification CTCPA. Commandez vos boîtes et nous venons les sertir chez vous.">
+    <meta name="keywords" content="sertissage conserve, conserves maison, sertissage domicile, Hautes-Pyrénées, Tarbes, Bagnères de Bigorre, conserves artisanales">
+    <meta name="author" content="Sertissage à Domicile">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#e74c3c">
 
-    <title>Sertissage de conserve à domicile</title>
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sertissage-conserve.fr/">
+    <meta property="og:title" content="Sertissage de conserve à domicile - Service professionnel">
+    <meta property="og:description" content="Service professionnel de sertissage de conserves à domicile dans les Hautes-Pyrénées. Certification CTCPA, tarifs garantis.">
+    <meta property="og:image" content="https://sertissage-conserve.fr/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://sertissage-conserve.fr/">
+    <meta property="twitter:title" content="Sertissage de conserve à domicile">
+    <meta property="twitter:description" content="Service professionnel de sertissage de conserves à domicile dans les Hautes-Pyrénées.">
+    <meta property="twitter:image" content="https://sertissage-conserve.fr/images/og-image.jpg">
+
+    <title>Sertissage de conserve à domicile | Service professionnel Hautes-Pyrénées</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QYR8L4H4B"></script>
@@ -20,6 +37,70 @@
     </script>
 
     <link rel="icon" type="image/x-icon" href="images/car.png">
+    <link rel="canonical" href="https://sertissage-conserve.fr/">
+
+    <!-- Performance Optimizations -->
+    <link rel="preload" href="css/bootstrap.css" as="style">
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="js/jquery-1.11.3.min.js" as="script">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Sertissage à Domicile",
+        "description": "Service professionnel de sertissage de conserves à domicile",
+        "url": "https://sertissage-conserve.fr",
+        "telephone": "+33624782424",
+        "email": "contact@sertissage-conserve.fr",
+        "image": "https://sertissage-conserve.fr/images/car.png",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Tarbes",
+            "addressRegion": "Hautes-Pyrénées",
+            "addressCountry": "FR"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "43.2329",
+            "longitude": "0.0778"
+        },
+        "openingHours": [
+            "Mo-Sa 08:00-18:00"
+        ],
+        "priceRange": "€€",
+        "serviceArea": {
+            "@type": "Place",
+            "name": "Hautes-Pyrénées, France"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Services de sertissage",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Sertissage de conserves",
+                        "description": "Service de sertissage professionnel à domicile"
+                    },
+                    "price": "0.30",
+                    "priceCurrency": "EUR",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "0.30",
+                        "priceCurrency": "EUR",
+                        "unitText": "par boîte"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
     
     <!-- Loading Bootstrap -->
     <link href="css/bootstrap.css" rel="stylesheet">
@@ -348,6 +429,291 @@ tr:nth-child(even) {
   background: #c0392b;
 }
 
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #e74c3c;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Enhanced Mobile Responsiveness */
+@media (max-width: 480px) {
+  .home-title {
+    font-size: 24px !important;
+    line-height: 1.3;
+  }
+
+  .section-title {
+    font-size: 20px !important;
+  }
+
+  .features-list-hero li {
+    padding: 8px 0;
+    font-size: 14px;
+  }
+
+  .navbar-brand {
+    font-size: 18px !important;
+  }
+
+  .contact-input,
+  .contact-commnent {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 4px;
+  }
+}
+
+/* Touch-friendly improvements */
+.btn, .contact-submit, .qty-btn, .toggle-option, .viewer-btn {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+}
+
+/* Improved hover effects for touch devices */
+@media (hover: none) {
+  .product-card:hover,
+  .toggle-option:hover,
+  .viewer-btn:hover {
+    transform: none;
+  }
+
+  .product-card:active,
+  .toggle-option:active,
+  .viewer-btn:active {
+    transform: translateY(-2px);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Better focus indicators */
+*:focus {
+  outline: 2px solid #e74c3c;
+  outline-offset: 2px;
+}
+
+input:focus,
+textarea:focus,
+button:focus,
+a:focus {
+  outline: 2px solid #e74c3c;
+  outline-offset: 2px;
+}
+
+/* Modern Visual Enhancements */
+.section-title {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #e74c3c, #c0392b);
+  border-radius: 2px;
+}
+
+.home-wrapper {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.9) 0%, rgba(192, 57, 43, 0.9) 100%),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.card-modern {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.features-item {
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 15px;
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  margin-bottom: 20px;
+  border: 1px solid rgba(231, 76, 60, 0.1);
+}
+
+.features-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(231, 76, 60, 0.15);
+  border-color: rgba(231, 76, 60, 0.3);
+}
+
+.features-icon {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 3rem !important;
+  margin-bottom: 20px;
+}
+
+.btn-contact, .contact-submit {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  border: none;
+  box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-contact:hover, .contact-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(231, 76, 60, 0.4);
+  background: linear-gradient(135deg, #c0392b, #a93226);
+}
+
+.navbar {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(231, 76, 60, 0.1);
+  transition: all 0.3s ease;
+}
+
+.navbar-fixed-top {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-input, .contact-commnent {
+  border: 2px solid rgba(231, 76, 60, 0.2);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.contact-input:focus, .contact-commnent:focus {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+  transform: translateY(-2px);
+}
+
+.pricing-table {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.section-grey {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  position: relative;
+}
+
+.section-grey::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><defs><pattern id="dots" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1" fill="rgba(231,76,60,0.1)"/></pattern></defs><rect width="60" height="60" fill="url(%23dots)"/></svg>');
+  opacity: 0.5;
+}
+
+.blog-item {
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 15px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.blog-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Smooth animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeInUp {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Loading animation improvements */
+.sk-three-bounce {
+  margin: 40px auto;
+  width: 70px;
+  text-align: center;
+}
+
+.sk-three-bounce .sk-child {
+  width: 18px;
+  height: 18px;
+  background-color: #e74c3c;
+  border-radius: 100%;
+  display: inline-block;
+  animation: sk-three-bounce 1.4s ease-in-out 0s infinite both;
+}
+
+.sk-three-bounce .sk-bounce1 {
+  animation-delay: -0.32s;
+}
+
+.sk-three-bounce .sk-bounce2 {
+  animation-delay: -0.16s;
+}
+
+@keyframes sk-three-bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  } 40% {
+    transform: scale(1.0);
+    opacity: 1;
+  }
+}
+
 @media (max-width: 768px) {
   .products-grid {
     grid-template-columns: 1fr;
@@ -365,7 +731,9 @@ tr:nth-child(even) {
     
 </head>
 <body>
-    
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <!--begin loader -->
     <div id="loader">
         <div class="sk-three-bounce">
@@ -377,10 +745,10 @@ tr:nth-child(even) {
     <!--end loader -->
     
     <!--begin header -->
-    <header class="header">
+    <header class="header" role="banner">
 
         <!--begin nav -->
-        <nav class="navbar navbar-default navbar-fixed-top">
+        <nav class="navbar navbar-default navbar-fixed-top" role="navigation" aria-label="Navigation principale">
             
             <!--begin container -->
             <div class="container">
@@ -419,7 +787,8 @@ tr:nth-child(even) {
     <!--end header -->
     
     <!--begin home_wrapper -->
-    <section id="home_wrapper" class="home-wrapper">
+    <main>
+    <section id="main-content" class="home-wrapper" role="main" aria-labelledby="main-heading">
 
         <!--begin gradient_overlay -->
         <div class="gradient_overlay"></div>
@@ -434,7 +803,7 @@ tr:nth-child(even) {
                 <!--begin col-md-6-->
                 <div class="col-md-6 padding-top-20">
                                 
-                    <h1 class="home-title wow fadeIn" data-wow-delay="0.25s">Votre sertissage à domicile<br>en seulement 3 étapes !</h1>
+                    <h1 id="main-heading" class="home-title wow fadeIn" data-wow-delay="0.25s">Votre sertissage à domicile<br>en seulement 3 étapes !</h1>
                     
                     <ul class="features-list-hero">
 
@@ -457,7 +826,7 @@ tr:nth-child(even) {
            
                 </div>
                 <div class="col-md-6">
-                    <img src="images/car.png" style="height: 500px;">
+                    <img src="images/car.png" alt="Véhicule de sertissage mobile pour conserves à domicile" style="height: 500px; width: auto; max-width: 100%;" loading="lazy" decoding="async">
                 </div>
                 <!--end col-md-6-->
             
@@ -471,7 +840,7 @@ tr:nth-child(even) {
     <!--end home_wrapper -->
     
     <!--begin features-->
-    <section id="features">
+    <section id="features" aria-labelledby="features-heading">
     
       <!--begin section-white-->
       <div class="section-grey small-padding-bottom"> 
@@ -484,7 +853,7 @@ tr:nth-child(even) {
                 
                     <!--begin col-md-12-->
                     <div class="col-md-12 text-center">
-                        <h2 class="section-title">Conditions sertissage conserve à domicile</h2>
+                        <h2 id="features-heading" class="section-title">Conditions sertissage conserve à domicile</h2>
                         
                         <div class="separator_wrapper">
                             <i class="icon icon-star-two red"></i>
@@ -603,7 +972,7 @@ tr:nth-child(even) {
     <!--end features-->
     
     <!--begin team -->
-    <section class="section-white small-padding-bottom" id="pricing">
+    <section class="section-white small-padding-bottom" id="pricing" aria-labelledby="pricing-heading">
         
         <!--begin container-->
         <div class="container">
@@ -613,7 +982,7 @@ tr:nth-child(even) {
             
                 <!--begin col-md-12-->
                 <div class="col-md-10 col-md-offset-1 text-center">
-                    <h2 class="section-title">Nos tarifs</h2>
+                    <h2 id="pricing-heading" class="section-title">Nos tarifs</h2>
                     
                     <div class="separator_wrapper">
                         <i class="icon icon-star-two red"></i>
@@ -628,14 +997,16 @@ tr:nth-child(even) {
             </div>
             <!--end row-->
 
-<table>
+<div class="pricing-table">
+<table role="table" aria-label="Tarifs des boîtes de conserve">
+  <caption class="sr-only">Tableau des tarifs selon le diamètre, la hauteur et le poids des boîtes</caption>
   <thead>
     <tr>
-      <th>Diamètre</th>
-      <th>Hauteur</th>
-      <th>Poids</th>
-      <th>Prix</th>
-      <th>Prix sertie</th>
+      <th scope="col">Diamètre</th>
+      <th scope="col">Hauteur</th>
+      <th scope="col">Poids</th>
+      <th scope="col">Prix</th>
+      <th scope="col">Prix sertie</th>
     </tr>
   </thead>
   <tbody>
@@ -678,7 +1049,7 @@ tr:nth-child(even) {
       <td>99 - 5/4</td>
       <td>14,5 cm</td>
       <td>1060 gr</td>
-      <td>1,60€</td>
+      <td>1,80€</td>
       <td>2,10€</td>
     </tr>
     <tr>
@@ -706,11 +1077,12 @@ tr:nth-child(even) {
       <td>100-7/5</td>
       <td>16 cm</td>
       <td>1,2 kg</td>
-      <td>1,70€</td>
+      <td>1,90€</td>
       <td>2,20€</td>
     </tr>
 </tbody>
 </table>
+</div>
         </div>
         <!--end container-->
 
@@ -718,7 +1090,7 @@ tr:nth-child(even) {
     <!--end team-->
 
     <!--begin configurator -->
-    <section class="section-grey medium-padding" id="configurator">
+    <section class="section-grey medium-padding" id="configurator" aria-labelledby="configurator-heading">
 
         <!--begin container-->
         <div class="container">
@@ -728,7 +1100,7 @@ tr:nth-child(even) {
 
                 <!--begin col-md-12-->
                 <div class="col-md-10 col-md-offset-1 text-center">
-                    <h2 class="section-title">Sélectionnez vos boîtes de conserve et calculez le montant de votre commande</h2>
+                    <h2 id="configurator-heading" class="section-title">Sélectionnez vos boîtes de conserve et calculez le montant de votre commande</h2>
 
                     <div class="separator_wrapper">
                         <i class="icon icon-star-two red"></i>
@@ -802,7 +1174,7 @@ tr:nth-child(even) {
     <!--end configurator-->
 
     <!--begin blog -->
-    <section class="section-white" id="news">
+    <section class="section-white" id="news" aria-labelledby="news-heading">
         
         <!--begin container-->
         <div class="container">
@@ -812,7 +1184,7 @@ tr:nth-child(even) {
             
                 <!--begin col-md-12-->
                 <div class="col-md-10 col-md-offset-1 text-center">
-                    <h2 class="section-title">Nos dernières actualités</h2>
+                    <h2 id="news-heading" class="section-title">Nos dernières actualités</h2>
                     
                     <div class="separator_wrapper">
                         <i class="icon icon-star-two red"></i>
@@ -837,7 +1209,7 @@ tr:nth-child(even) {
                         <!--begin popup image -->
                         <div class="popup-wrapper">
                             <div class="popup-gallery">
-                                <a href="#"><img src="images/actu1.jpg" class="width-100" alt="pic"><span class="eye-wrapper2"><i class="icon icon-link eye-icon"></i></span></a>
+                                <a href="#" aria-label="Lire l'article du bulletin agricole"><img src="images/actu1.jpg" class="width-100" alt="Article de presse dans le bulletin agricole sur notre service de sertissage" loading="lazy" decoding="async"><span class="eye-wrapper2"><i class="icon icon-link eye-icon"></i></span></a>
                             </div>
                         </div>
                         <!--begin popup image -->
@@ -865,7 +1237,7 @@ tr:nth-child(even) {
                         <!--begin popup image -->
                         <div class="popup-wrapper">
                             <div class="popup-gallery">
-                                <a href="#"><img src="images/actu2.jpg" class="width-100" alt="pic"><span class="eye-wrapper2"><i class="icon icon-link eye-icon"></i></span></a>
+                                <a href="#" aria-label="Lire l'article de La semaine des Pyrénées"><img src="images/actu2.jpg" class="width-100" alt="Article de presse dans La semaine des Pyrénées présentant notre service" loading="lazy" decoding="async"><span class="eye-wrapper2"><i class="icon icon-link eye-icon"></i></span></a>
                             </div>
                         </div>
                         <!--begin popup image -->
@@ -909,7 +1281,7 @@ tr:nth-child(even) {
     </section>
     
     <!--begin contact -->
-    <section class="section-dark" id="contact">
+    <section class="section-dark" id="contact" aria-labelledby="contact-heading">
         
         <!--begin container-->
         <div class="container">
@@ -919,7 +1291,7 @@ tr:nth-child(even) {
             
                 <!--begin col-md-10-->
                 <div class="col-md-10 col-md-offset-1 text-center">
-                    <h2 class="section-title grey">Nous contacter</h2>
+                    <h2 id="contact-heading" class="section-title grey">Nous contacter</h2>
                     
                     <div class="separator_wrapper_white">
                         <i class="icon icon-star-two grey"></i>
@@ -943,25 +1315,30 @@ tr:nth-child(even) {
                 <!--end success message -->
                 
                 <!--begin contact form -->
-                <form id="contact-form" class="contact" action="php/contact.php" method="post">
+                <form id="contact-form" class="contact" action="php/contact.php" method="post" role="form" aria-labelledby="contact-heading" novalidate>
                     
                     <!--begin col-md-6-->
                     <div class="col-md-6">
-                        <input class="contact-input white-input" required="" name="contact_names" placeholder="Nom et prénom*" type="text">
-                        <input class="contact-input white-input" required="" name="contact_subject" placeholder="Société" type="text">
+                        <label for="contact_names" class="sr-only">Nom et prénom (obligatoire)</label>
+                        <input id="contact_names" class="contact-input white-input" required aria-required="true" name="contact_names" placeholder="Nom et prénom*" type="text" autocomplete="name">
+                        <label for="contact_subject" class="sr-only">Société</label>
+                        <input id="contact_subject" class="contact-input white-input" name="contact_subject" placeholder="Société" type="text" autocomplete="organization">
                     </div>
                     <!--end col-md-6-->
-                    
+
                     <!--begin col-md-6-->
                     <div class="col-md-6">
-                        <input class="contact-input white-input" required="" name="contact_email" placeholder="Adresse email*" type="email">
-                        <input class="contact-input white-input" required="" name="contact_phone" placeholder="Numéro de téléphone*" type="text">
+                        <label for="contact_email" class="sr-only">Adresse email (obligatoire)</label>
+                        <input id="contact_email" class="contact-input white-input" required aria-required="true" name="contact_email" placeholder="Adresse email*" type="email" autocomplete="email">
+                        <label for="contact_phone" class="sr-only">Numéro de téléphone (obligatoire)</label>
+                        <input id="contact_phone" class="contact-input white-input" required aria-required="true" name="contact_phone" placeholder="Numéro de téléphone*" type="tel" autocomplete="tel">
                     </div>
                     <!--end col-md-6-->
-                    
+
                     <!--begin col-md-6-->
                     <div class="col-md-12">
-                        <textarea class="contact-commnent white-input" rows="2" cols="20" name="contact_message" placeholder="Votre message..."></textarea>
+                        <label for="contact_message" class="sr-only">Votre message</label>
+                        <textarea id="contact_message" class="contact-commnent white-input" rows="2" cols="20" name="contact_message" placeholder="Votre message..."></textarea>
                     </div>
                     <!--end col-md-6-->
                     
@@ -982,9 +1359,10 @@ tr:nth-child(even) {
             
     </section>
     <!--end contact-->
-    
+    </main>
+
     <!--begin footer -->
-    <div class="footer">
+    <footer class="footer" role="contentinfo">
             
         <!--begin container -->
         <div class="container">
@@ -1002,17 +1380,17 @@ tr:nth-child(even) {
                         
                     </div>
                     <!--end copyright -->
-                    
+
                 </div>
                 <!--end col-md-6 -->
-                
+
             </div>
             <!--end row -->
-            
+
         </div>
         <!--end container -->
-                
-    </div>
+
+    </footer>
     <!--end footer -->
     
 
@@ -1076,7 +1454,7 @@ tr:nth-child(even) {
                 name: '99 - 5/4',
                 height: '14,5 cm',
                 weight: '1060 gr',
-                price: 1.60,
+                price: 1.80,
                 sealedPrice: 2.10
             },
             {
@@ -1108,7 +1486,7 @@ tr:nth-child(even) {
                 name: '100-7/5',
                 height: '16 cm',
                 weight: '1,2 kg',
-                price: 1.70,
+                price: 1.90,
                 sealedPrice: 2.20
             }
         ];
@@ -1338,9 +1716,110 @@ tr:nth-child(even) {
             }
         }
 
+        // Progressive Enhancement Features
+        function addProgressiveEnhancements() {
+            // Add smooth scroll behavior
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add form validation
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    const name = document.getElementById('contact_names').value;
+                    const email = document.getElementById('contact_email').value;
+                    const phone = document.getElementById('contact_phone').value;
+
+                    if (!name || !email || !phone) {
+                        e.preventDefault();
+                        alert('Veuillez remplir tous les champs obligatoires.');
+                        return false;
+                    }
+
+                    // Email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        e.preventDefault();
+                        alert('Veuillez entrer une adresse email valide.');
+                        return false;
+                    }
+
+                    // Show loading state
+                    const submitBtn = document.getElementById('submit-button');
+                    submitBtn.value = 'Envoi en cours...';
+                    submitBtn.disabled = true;
+                });
+            }
+
+            // Add animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fadeInUp');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            const elementsToAnimate = document.querySelectorAll('.features-item, .blog-item, .section-title');
+            elementsToAnimate.forEach(el => observer.observe(el));
+
+            // Add modern loading states
+            const buttons = document.querySelectorAll('.btn, .contact-submit');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.type !== 'submit') {
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 150);
+                    }
+                });
+            });
+
+            // Preload critical resources
+            const preloadLink = document.createElement('link');
+            preloadLink.rel = 'preload';
+            preloadLink.href = 'images/car.png';
+            preloadLink.as = 'image';
+            document.head.appendChild(preloadLink);
+        }
+
+        // Performance monitoring
+        function logPerformanceMetrics() {
+            if ('performance' in window) {
+                window.addEventListener('load', () => {
+                    setTimeout(() => {
+                        const perfData = performance.getEntriesByType('navigation')[0];
+                        console.log('Page load time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+                        console.log('DOM content loaded:', perfData.domContentLoadedEventEnd - perfData.domContentLoadedEventStart, 'ms');
+                    }, 0);
+                });
+            }
+        }
+
         // Initialize when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
             initConfigurator();
+            addProgressiveEnhancements();
+            logPerformanceMetrics();
         });
     </script>
 
