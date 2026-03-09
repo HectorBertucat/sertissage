@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+    =============================================
+    TEMPLATE BLOG — MODE D'EMPLOI
+    =============================================
+    1. Copiez ce fichier et renommez-le (ex: comment-faire-ses-conserves.html)
+    2. Modifiez le <title> et la <meta description> ci-dessous
+    3. Mettez à jour le structured data (titre, date, description)
+    4. Écrivez votre contenu dans la section <article>
+    5. Mettez les images dans /blog/images/ (créez le dossier si besoin)
+
+    Éléments disponibles dans le contenu :
+    - <h2> et <h3> pour les sous-titres
+    - <p> pour les paragraphes
+    - <ul>/<ol> pour les listes
+    - <table> pour les tableaux
+    - <blockquote> pour les citations
+    - <figure><img><figcaption> pour les images
+    - <strong> et <em> pour le gras et l'italique
+    =============================================
+    -->
+
+    <!-- MODIFIEZ CES BALISES POUR CHAQUE ARTICLE -->
+    <title>Titre de l'article | Sertissage à domicile - Blog</title>
+    <meta name="description" content="Description de l'article en 150-160 caractères maximum. Résumez le contenu principal de l'article pour le SEO.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sertissage-conserve.fr/blog/nom-de-larticle.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Titre de l'article">
+    <meta property="og:description" content="Description de l'article pour les réseaux sociaux.">
+    <meta property="og:image" content="https://sertissage-conserve.fr/blog/images/image-article.jpg">
+    <meta property="og:url" content="https://sertissage-conserve.fr/blog/nom-de-larticle.html">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QYR8L4H4B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8QYR8L4H4B');
+    </script>
+
+    <!-- Structured Data Article -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Titre de l'article",
+        "description": "Description de l'article",
+        "image": "https://sertissage-conserve.fr/blog/images/image-article.jpg",
+        "datePublished": "2026-01-01",
+        "dateModified": "2026-01-01",
+        "author": {
+            "@type": "Organization",
+            "name": "Sertissage à Domicile",
+            "url": "https://sertissage-conserve.fr"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Sertissage à Domicile",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://sertissage-conserve.fr/images/car.png"
+            }
+        }
+    }
+    </script>
+
+    <link rel="icon" type="image/png" href="../images/car.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#article" class="skip-link">Aller au contenu</a>
+
+<!-- Navbar -->
+<header class="navbar" id="navbar" role="banner">
+    <div class="container navbar__inner">
+        <a href="../index.html" class="navbar__brand">
+            <img src="../images/car.png" alt="" width="40" height="40">
+            <span>Sertissage</span> à Domicile
+        </a>
+        <nav role="navigation" aria-label="Navigation principale">
+            <ul class="navbar__links" id="navLinks">
+                <li><a href="../index.html#services" class="navbar__link">Services</a></li>
+                <li><a href="../index.html#tarifs" class="navbar__link">Tarifs</a></li>
+                <li><a href="../index.html#actualites" class="navbar__link">Actualités</a></li>
+                <li><a href="../index.html#contact" class="navbar__cta">Contactez-nous</a></li>
+            </ul>
+        </nav>
+        <button class="navbar__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<main id="article">
+
+<!-- Article Header -->
+<div class="article-header">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../index.html">Accueil</a>
+            <span class="breadcrumb__sep">/</span>
+            <a href="../index.html#actualites">Blog</a>
+            <span class="breadcrumb__sep">/</span>
+            <span>Titre de l'article</span>
+        </nav>
+        <h1 class="article-header__title">Titre de l'article ici</h1>
+        <div class="article-header__meta">
+            <time datetime="2026-01-01">1 janvier 2026</time>
+            <span>Par Sertissage à Domicile</span>
+        </div>
+    </div>
+</div>
+
+<!-- Article Content -->
+<div class="container">
+    <div class="article-content">
+
+        <!-- ÉCRIVEZ VOTRE CONTENU ICI -->
+
+        <p>
+            Paragraphe d'introduction. Résumez ici le sujet de l'article en quelques phrases.
+            Ce premier paragraphe est important pour le SEO car Google l'utilise souvent comme extrait.
+        </p>
+
+        <h2>Premier sous-titre</h2>
+
+        <p>
+            Contenu de la section. Vous pouvez utiliser du <strong>texte en gras</strong>
+            et du <em>texte en italique</em> pour mettre en valeur certains passages.
+        </p>
+
+        <!-- Exemple d'image -->
+        <!--
+        <figure>
+            <img src="images/nom-image.jpg" alt="Description de l'image pour l'accessibilité et le SEO" loading="lazy">
+            <figcaption>Légende de l'image (optionnel)</figcaption>
+        </figure>
+        -->
+
+        <h2>Deuxième sous-titre</h2>
+
+        <p>Autre paragraphe de contenu.</p>
+
+        <!-- Exemple de liste à puces -->
+        <ul>
+            <li>Premier élément de la liste</li>
+            <li>Deuxième élément</li>
+            <li>Troisième élément</li>
+        </ul>
+
+        <!-- Exemple de liste numérotée -->
+        <ol>
+            <li>Première étape</li>
+            <li>Deuxième étape</li>
+            <li>Troisième étape</li>
+        </ol>
+
+        <h3>Sous-sous-titre</h3>
+
+        <p>Texte supplémentaire.</p>
+
+        <!-- Exemple de citation -->
+        <blockquote>
+            Ceci est une citation ou un témoignage. Utilisez ce format pour mettre en valeur
+            un avis client ou une information importante.
+        </blockquote>
+
+        <!-- Exemple de tableau -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Colonne 1</th>
+                    <th>Colonne 2</th>
+                    <th>Colonne 3</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Donnée 1</td>
+                    <td>Donnée 2</td>
+                    <td>Donnée 3</td>
+                </tr>
+                <tr>
+                    <td>Donnée 4</td>
+                    <td>Donnée 5</td>
+                    <td>Donnée 6</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Conclusion</h2>
+
+        <p>
+            Paragraphe de conclusion. Résumez les points clés et incluez un appel à l'action
+            si pertinent (par exemple, inviter le lecteur à vous contacter).
+        </p>
+
+        <p>
+            <strong>Besoin de nos services ?</strong>
+            <a href="../index.html#contact">Contactez-nous</a> ou appelez-nous au
+            <a href="tel:0624782424">06 24 78 24 24</a>.
+        </p>
+
+        <!-- FIN DU CONTENU -->
+
+    </div>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <p class="footer__brand"><span>Sertissage</span> à Domicile</p>
+        <p class="footer__copy">&copy; 2025 Sertissage à Domicile. Tous droits réservés.</p>
+        <div class="footer__links">
+            <a href="../index.html" class="footer__link">Accueil</a>
+            <a href="../index.html#tarifs" class="footer__link">Tarifs</a>
+            <a href="../index.html#contact" class="footer__link">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    'use strict';
+    // Mobile nav toggle
+    var toggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', function() {
+        var open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+    navLinks.addEventListener('click', function(e) {
+        if (e.target.closest('.navbar__link, .navbar__cta')) {
+            navLinks.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+    // Navbar scroll
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+})();
+</script>
+
+</body>
+</html>

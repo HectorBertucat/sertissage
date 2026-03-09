@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /configurateur.html
+Disallow: /data/
+Disallow: /php/
+
+Sitemap: https://sertissage-conserve.fr/sitemap.xml
