@@ -276,27 +276,29 @@
     </div>
 </section>
 
-<!-- Calculateur public -->
+<!-- Calculateur public (v2) -->
 <section class="section" id="calculateur">
     <div class="container">
         <div class="section__header">
             <span class="section__badge">Estimez votre commande</span>
             <h2 class="section__title">Calculateur de prix</h2>
-            <p class="section__subtitle">Sélectionnez vos boîtes et obtenez une estimation instantanée du montant de votre commande.</p>
+            <p class="section__subtitle">Sélectionnez vos boîtes, choisissez vos options et obtenez une estimation instantanée.</p>
         </div>
         <div class="calc-wrap">
             <div class="calc-products" id="calcProducts"></div>
-            <div class="calc-sidebar">
+            <div class="calc-sidebar" id="calcSidebar">
                 <div class="calc-summary" id="calcSummary">
                     <h3 class="calc-summary__title">Votre estimation</h3>
-                    <div id="calcItems">
+                    <div class="calc-summary__items" id="calcItems">
                         <p class="calc-summary__empty">Ajoutez des boîtes pour voir l'estimation</p>
                     </div>
                     <div class="calc-summary__total">
                         <span class="calc-summary__total-label">Total estimé</span>
                         <span class="calc-summary__total-value" id="calcTotal">0,00 €</span>
+                        <span class="calc-summary__count" id="calcCount"></span>
                     </div>
                     <p class="calc-summary__note">Hors frais de déplacement (0 à 50 €)</p>
+                    <button class="calc-summary__reset" id="calcReset" style="display:none;">Réinitialiser</button>
                 </div>
                 <a href="tel:0624782424" class="btn btn--primary btn--lg btn--block" style="margin-top:16px;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
@@ -304,6 +306,19 @@
                 </a>
                 <a href="#contact" class="btn btn--outline btn--block" style="margin-top:8px;">Envoyer un message</a>
             </div>
+        </div>
+    </div>
+    <!-- Mobile floating bar -->
+    <div class="calc-bottom-bar" id="calcBottomBar">
+        <div class="calc-bottom-bar__inner">
+            <div class="calc-bottom-bar__text">
+                <span class="calc-bottom-bar__count" id="calcBarCount">0 boîte</span>
+                <span class="calc-bottom-bar__price" id="calcBarPrice">0,00 €</span>
+            </div>
+            <a href="tel:0624782424" class="calc-bottom-bar__cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Commander
+            </a>
         </div>
     </div>
 </section>
@@ -533,28 +548,33 @@
         });
     }
 
-    // --- Public Calculator ---
+    // --- Public Calculator (v2) ---
     var calcProducts = [
-        { id: '55-1-4', name: '55 - 1/4', height: '10 cm', weight: '210 gr', price: 0.80, sealedPrice: 1.10 },
-        { id: '73-1-6', name: '73 - 1/6', height: '4,1 cm', weight: '140 gr', price: 0.60, sealedPrice: 0.90 },
-        { id: '73-1-2', name: '73 - 1/2', height: '11 cm', weight: '425 gr', price: 1.00, sealedPrice: 1.30 },
-        { id: '83-1-4', name: '83 - 1/4', height: '4,7 cm', weight: '212 gr', price: 0.60, sealedPrice: 0.90 },
-        { id: '83-1-3', name: '83 - 1/3', height: '6 cm', weight: '280 gr', price: 0.70, sealedPrice: 1.00 },
-        { id: '99-5-4', name: '99 - 5/4', height: '14,5 cm', weight: '1060 gr', price: 1.80, sealedPrice: 2.10 },
-        { id: '99-4-4', name: '99 - 4/4', height: '11,8 cm', weight: '850 gr', price: 1.30, sealedPrice: 1.60 },
-        { id: '99-1-2', name: '99 - 1/2', height: '6,4 cm', weight: '425 gr', price: 1.00, sealedPrice: 1.30 },
-        { id: '99-1-3', name: '99 - 1/3', height: '5,2 cm', weight: '345 gr', price: 0.80, sealedPrice: 1.10 },
-        { id: '100-7-5', name: '100 - 7/5', height: '16 cm', weight: '1,2 kg', price: 1.90, sealedPrice: 2.20 }
+        { id: '55-1-4', name: '55 - 1/4', height: '10 cm', weight: '210 gr', price: 0.80, sealedPrice: 1.10, hasOf: false },
+        { id: '73-1-6', name: '73 - 1/6', height: '4,1 cm', weight: '140 gr', price: 0.60, sealedPrice: 0.90, hasOf: true },
+        { id: '73-1-2', name: '73 - 1/2', height: '11 cm', weight: '425 gr', price: 1.00, sealedPrice: 1.30, hasOf: true },
+        { id: '83-1-4', name: '83 - 1/4', height: '4,7 cm', weight: '212 gr', price: 0.60, sealedPrice: 0.90, hasOf: true },
+        { id: '83-1-3', name: '83 - 1/3', height: '6 cm', weight: '280 gr', price: 0.70, sealedPrice: 1.00, hasOf: true },
+        { id: '99-5-4', name: '99 - 5/4', height: '14,5 cm', weight: '1060 gr', price: 1.80, sealedPrice: 2.10, hasOf: true },
+        { id: '99-4-4', name: '99 - 4/4', height: '11,8 cm', weight: '850 gr', price: 1.30, sealedPrice: 1.60, hasOf: true },
+        { id: '99-1-2', name: '99 - 1/2', height: '6,4 cm', weight: '425 gr', price: 1.00, sealedPrice: 1.30, hasOf: true },
+        { id: '99-1-3', name: '99 - 1/3', height: '5,2 cm', weight: '345 gr', price: 0.80, sealedPrice: 1.10, hasOf: true },
+        { id: '100-7-5', name: '100 - 7/5', height: '16 cm', weight: '1,2 kg', price: 1.90, sealedPrice: 2.20, hasOf: false }
     ];
     var calcCart = {};
 
-    function calcFormatPrice(p) { return p.toFixed(2).replace('.', ',') + ' €'; }
+    function calcFmt(p) { return p.toFixed(2).replace('.', ',') + ' \u20AC'; }
 
-    function el(tag, cls, txt) {
+    function calcEl(tag, cls, txt) {
         var e = document.createElement(tag);
         if (cls) e.className = cls;
-        if (txt) e.textContent = txt;
+        if (txt !== undefined && txt !== null) e.textContent = txt;
         return e;
+    }
+
+    function calcUnitPrice(product, type, of) {
+        if (type === 'boite') return product.price;
+        return of ? product.sealedPrice + 0.10 : product.sealedPrice;
     }
 
     function renderCalcProducts() {
@@ -562,79 +582,247 @@
         while (container.firstChild) container.removeChild(container.firstChild);
 
         calcProducts.forEach(function(p) {
-            var qty = calcCart[p.id] || 0;
-            var row = el('div', 'calc-row');
+            var ci = calcCart[p.id] || { qty: 0, type: 'sertie', of: false };
+            var isActive = ci.qty > 0;
 
-            var info = el('div', 'calc-row__info');
-            info.appendChild(el('span', 'calc-row__name', p.name));
-            info.appendChild(el('span', 'calc-row__detail', p.height + ' \u00B7 ' + p.weight + ' \u00B7 ' + calcFormatPrice(p.sealedPrice) + '/u'));
-            row.appendChild(info);
+            // Card
+            var card = calcEl('div', 'calc-card' + (isActive ? ' active' : ''));
+            card.dataset.id = p.id;
 
-            var controls = el('div', 'calc-row__controls');
+            // Badge
+            var badge = calcEl('div', 'calc-card__badge', isActive ? String(ci.qty) : '');
+            card.appendChild(badge);
 
-            var minusBtn = el('button', 'calc-btn calc-btn--minus');
+            // Header
+            var header = calcEl('div', 'calc-card__header');
+            header.appendChild(calcEl('div', 'calc-card__name', p.name));
+            header.appendChild(calcEl('div', 'calc-card__specs', p.height + ' \u00B7 ' + p.weight));
+            card.appendChild(header);
+
+            // Segmented control
+            var seg = calcEl('div', 'calc-seg');
+            seg.dataset.id = p.id;
+            seg.dataset.pos = ci.type === 'boite' ? '0' : '1';
+            seg.appendChild(calcEl('div', 'calc-seg__pill'));
+
+            var opt0 = calcEl('div', 'calc-seg__option' + (ci.type === 'boite' ? ' active' : ''));
+            opt0.dataset.type = 'boite';
+            opt0.appendChild(calcEl('div', 'calc-seg__option-label', 'Bo\u00eete seule'));
+            opt0.appendChild(calcEl('div', 'calc-seg__option-price', calcFmt(p.price)));
+            seg.appendChild(opt0);
+
+            var opt1 = calcEl('div', 'calc-seg__option' + (ci.type === 'sertie' ? ' active' : ''));
+            opt1.dataset.type = 'sertie';
+            opt1.appendChild(calcEl('div', 'calc-seg__option-label', 'Sertie'));
+            opt1.appendChild(calcEl('div', 'calc-seg__option-price', calcFmt(p.sealedPrice)));
+            seg.appendChild(opt1);
+
+            card.appendChild(seg);
+
+            // Ouverture facile
+            if (p.hasOf) {
+                var ofRow = calcEl('div', 'calc-of' + (ci.type === 'boite' ? ' disabled' : ''));
+                ofRow.dataset.id = p.id;
+
+                var ofBox = calcEl('div', 'calc-of__box' + (ci.of && ci.type === 'sertie' ? ' checked' : ''));
+                var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                var poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+                poly.setAttribute('points', '20 6 9 17 4 12');
+                svg.appendChild(poly);
+                ofBox.appendChild(svg);
+                ofRow.appendChild(ofBox);
+
+                ofRow.appendChild(calcEl('span', 'calc-of__text', 'Ouverture facile'));
+                ofRow.appendChild(calcEl('span', 'calc-of__price', '+0,10 \u20AC/u'));
+                card.appendChild(ofRow);
+            }
+
+            // Quantity controls
+            var qtyRow = calcEl('div', 'calc-qty');
+            var stepper = calcEl('div', 'calc-qty__stepper');
+
+            var minusBtn = calcEl('button', 'calc-qty__btn');
             minusBtn.textContent = '\u2212';
             minusBtn.dataset.id = p.id;
-            minusBtn.dataset.delta = '-1';
-            if (qty === 0) minusBtn.disabled = true;
-            controls.appendChild(minusBtn);
+            minusBtn.dataset.action = 'minus';
+            if (ci.qty === 0) minusBtn.disabled = true;
+            stepper.appendChild(minusBtn);
 
-            var qtySpan = el('span', 'calc-row__qty', String(qty));
-            controls.appendChild(qtySpan);
+            var input = document.createElement('input');
+            input.type = 'text';
+            input.inputMode = 'numeric';
+            input.pattern = '[0-9]*';
+            input.className = 'calc-qty__input';
+            input.value = ci.qty;
+            input.dataset.id = p.id;
+            stepper.appendChild(input);
 
-            var plusBtn = el('button', 'calc-btn calc-btn--plus');
+            var plusBtn = calcEl('button', 'calc-qty__btn');
             plusBtn.textContent = '+';
             plusBtn.dataset.id = p.id;
-            plusBtn.dataset.delta = '1';
-            controls.appendChild(plusBtn);
+            plusBtn.dataset.action = 'plus';
+            stepper.appendChild(plusBtn);
+            qtyRow.appendChild(stepper);
 
-            row.appendChild(controls);
-            container.appendChild(row);
+            var fast = calcEl('div', 'calc-qty__fast');
+            [10, 50].forEach(function(n) {
+                var btn = calcEl('button', 'calc-qty__fast-btn', '+' + n);
+                btn.dataset.id = p.id;
+                btn.dataset.add = String(n);
+                fast.appendChild(btn);
+            });
+            qtyRow.appendChild(fast);
+
+            card.appendChild(qtyRow);
+            container.appendChild(card);
         });
     }
 
     function updateCalcSummary() {
         var itemsEl = document.getElementById('calcItems');
         var totalEl = document.getElementById('calcTotal');
+        var countEl = document.getElementById('calcCount');
+        var resetBtn = document.getElementById('calcReset');
+        var barEl = document.getElementById('calcBottomBar');
+        var barCount = document.getElementById('calcBarCount');
+        var barPrice = document.getElementById('calcBarPrice');
+
         while (itemsEl.firstChild) itemsEl.removeChild(itemsEl.firstChild);
 
         var total = 0;
+        var totalQty = 0;
         var hasItems = false;
-        var keys = Object.keys(calcCart);
 
-        keys.forEach(function(pid) {
-            var qty = calcCart[pid];
-            if (qty > 0) {
+        Object.keys(calcCart).forEach(function(pid) {
+            var ci = calcCart[pid];
+            if (ci.qty > 0) {
                 hasItems = true;
                 var product = calcProducts.find(function(p) { return p.id === pid; });
                 if (product) {
-                    var linePrice = product.sealedPrice * qty;
+                    totalQty += ci.qty;
+                    var unit = calcUnitPrice(product, ci.type, ci.of);
+                    var linePrice = unit * ci.qty;
                     total += linePrice;
-                    var line = el('div', 'calc-summary__line');
-                    line.appendChild(el('span', null, product.name + ' \u00D7' + qty));
-                    line.appendChild(el('span', 'calc-summary__line-price', calcFormatPrice(linePrice)));
+
+                    var line = calcEl('div', 'calc-summary__line');
+                    var info = calcEl('div', 'calc-summary__line-info');
+                    info.appendChild(document.createTextNode(product.name + ' \u00D7' + ci.qty));
+                    var detail = calcEl('span', 'calc-summary__line-detail');
+                    var label = ci.type === 'boite' ? 'Bo\u00eete' : 'Sertie';
+                    if (ci.of && ci.type === 'sertie') label += ' + OF';
+                    detail.textContent = label + ' \u00B7 ' + calcFmt(unit) + '/u';
+                    info.appendChild(detail);
+                    line.appendChild(info);
+                    line.appendChild(calcEl('span', 'calc-summary__line-price', calcFmt(linePrice)));
                     itemsEl.appendChild(line);
                 }
             }
         });
 
         if (!hasItems) {
-            itemsEl.appendChild(el('p', 'calc-summary__empty', 'Ajoutez des boîtes pour voir l\u2019estimation'));
+            itemsEl.appendChild(calcEl('p', 'calc-summary__empty', 'Ajoutez des bo\u00eetes pour voir l\u2019estimation'));
         }
 
-        totalEl.textContent = calcFormatPrice(total);
+        totalEl.textContent = calcFmt(total);
+        totalEl.classList.remove('calc-bump');
+        void totalEl.offsetWidth;
+        if (hasItems) totalEl.classList.add('calc-bump');
+
+        countEl.textContent = hasItems ? totalQty + ' bo\u00eete' + (totalQty > 1 ? 's' : '') : '';
+        resetBtn.style.display = hasItems ? '' : 'none';
+
+        // Mobile bottom bar
+        if (barEl) {
+            if (hasItems) {
+                barEl.classList.add('visible');
+                barCount.textContent = totalQty + ' bo\u00eete' + (totalQty > 1 ? 's' : '');
+                barPrice.textContent = calcFmt(total);
+            } else {
+                barEl.classList.remove('visible');
+            }
+        }
+        document.body.classList.toggle('calc-has-items', hasItems);
     }
 
-    // Event delegation for calculator
+    // Event delegation
     var calcContainer = document.getElementById('calcProducts');
     if (calcContainer) {
         calcContainer.addEventListener('click', function(e) {
-            var btn = e.target.closest('.calc-btn');
-            if (!btn) return;
-            var pid = btn.dataset.id;
-            var delta = parseInt(btn.dataset.delta);
-            calcCart[pid] = (calcCart[pid] || 0) + delta;
-            if (calcCart[pid] <= 0) delete calcCart[pid];
+            var segOpt = e.target.closest('.calc-seg__option');
+            if (segOpt) {
+                var seg = segOpt.closest('.calc-seg');
+                var pid = seg.dataset.id;
+                var type = segOpt.dataset.type;
+                if (!calcCart[pid]) calcCart[pid] = { qty: 0, type: type, of: false };
+                calcCart[pid].type = type;
+                if (type === 'boite') calcCart[pid].of = false;
+                renderCalcProducts();
+                updateCalcSummary();
+                return;
+            }
+            var ofRow = e.target.closest('.calc-of');
+            if (ofRow && !ofRow.classList.contains('disabled')) {
+                var pid2 = ofRow.dataset.id;
+                if (!calcCart[pid2]) calcCart[pid2] = { qty: 0, type: 'sertie', of: false };
+                calcCart[pid2].of = !calcCart[pid2].of;
+                renderCalcProducts();
+                updateCalcSummary();
+                return;
+            }
+            var qtyBtn = e.target.closest('.calc-qty__btn');
+            if (qtyBtn) {
+                var pid3 = qtyBtn.dataset.id;
+                if (!calcCart[pid3]) calcCart[pid3] = { qty: 0, type: 'sertie', of: false };
+                if (qtyBtn.dataset.action === 'plus') calcCart[pid3].qty += 1;
+                else calcCart[pid3].qty -= 1;
+                if (calcCart[pid3].qty <= 0) delete calcCart[pid3];
+                renderCalcProducts();
+                updateCalcSummary();
+                return;
+            }
+            var fastBtn = e.target.closest('.calc-qty__fast-btn');
+            if (fastBtn) {
+                var pid4 = fastBtn.dataset.id;
+                var add = parseInt(fastBtn.dataset.add);
+                if (!calcCart[pid4]) calcCart[pid4] = { qty: 0, type: 'sertie', of: false };
+                calcCart[pid4].qty += add;
+                renderCalcProducts();
+                updateCalcSummary();
+                return;
+            }
+        });
+
+        calcContainer.addEventListener('input', function(e) {
+            if (e.target.classList.contains('calc-qty__input')) {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            }
+        });
+
+        calcContainer.addEventListener('change', function(e) {
+            if (e.target.classList.contains('calc-qty__input')) {
+                var pid5 = e.target.dataset.id;
+                var val = parseInt(e.target.value) || 0;
+                if (val <= 0) { delete calcCart[pid5]; }
+                else {
+                    if (!calcCart[pid5]) calcCart[pid5] = { qty: val, type: 'sertie', of: false };
+                    else calcCart[pid5].qty = val;
+                }
+                renderCalcProducts();
+                updateCalcSummary();
+            }
+        });
+
+        calcContainer.addEventListener('focusin', function(e) {
+            if (e.target.classList.contains('calc-qty__input')) e.target.select();
+        });
+
+        calcContainer.addEventListener('keydown', function(e) {
+            if (e.target.classList.contains('calc-qty__input') && e.key === 'Enter') e.target.blur();
+        });
+
+        document.getElementById('calcReset').addEventListener('click', function() {
+            calcCart = {};
             renderCalcProducts();
             updateCalcSummary();
         });
