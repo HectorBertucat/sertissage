@@ -8,7 +8,7 @@
     <meta name="keywords" content="sertissage conserve, conserves maison, sertissage domicile, Hautes-Pyrénées, Tarbes, Bagnères de Bigorre, conserves artisanales, sertissage à domicile">
     <meta name="author" content="Sertissage à Domicile">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#e74c3c">
+    <meta name="theme-color" content="#8b0000">
     <link rel="canonical" href="https://sertissage-conserve.fr/">
     <link rel="icon" type="image/png" href="images/car.png">
 
@@ -89,7 +89,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;900&family=Zilla+Slab:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/main.css">
@@ -136,13 +136,12 @@
 <section class="hero">
     <div class="container hero__inner">
         <div class="hero__content">
-            <h1 class="hero__title">Vos conserves <span>serties à domicile</span> en toute simplicité</h1>
+            <h1 class="hero__title">De la cocotte<br>à la <span>boîte scellée</span></h1>
             <p class="hero__subtitle">
-                Service professionnel de sertissage certifié CTCPA dans les Hautes-Pyrénées.
-                Nous venons directement chez vous, avec notre équipement, pour sertir vos boîtes de conserve.
+                Service de sertissage à domicile certifié CTCPA dans les Hautes-Pyrénées. On vient chez vous avec la sertisseuse, le camion et trente ans de métier — vous remplissez, on scelle.
             </p>
             <div class="hero__actions">
-                <a href="#tarifs" class="btn btn--primary btn--lg">Voir les tarifs</a>
+                <a href="#calculateur" class="btn btn--primary btn--lg">Estimer ma commande</a>
                 <a href="tel:0624782424" class="btn btn--outline btn--lg">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
                     06 24 78 24 24
@@ -150,7 +149,19 @@
             </div>
         </div>
         <div class="hero__image">
-            <img src="images/car.png" alt="Véhicule de sertissage à domicile" width="400" height="340">
+            <svg class="hero__seal-text" viewBox="0 0 540 540" aria-hidden="true">
+                <defs>
+                    <path id="hero-circ" d="M 270,270 m -222,0 a 222,222 0 1,1 444,0 a 222,222 0 1,1 -444,0"/>
+                </defs>
+                <text fill="#fffaf0" font-family="Roboto Slab, Georgia, serif" font-weight="900" font-size="22" letter-spacing="6">
+                    <textPath href="#hero-circ">SERTISSAGE À DOMICILE · CONSERVES MAISON · TARBES &amp; BAGNÈRES · DEPUIS LE TERROIR · </textPath>
+                </text>
+            </svg>
+            <img src="images/car.png" alt="Camionnette du service de sertissage à domicile" width="400" height="340">
+            <div class="hero__stamp">
+                <small>Garanti</small>
+                0,30€<br>la boîte
+            </div>
         </div>
     </div>
 </section>
@@ -276,36 +287,36 @@
     </div>
 </section>
 
-<!-- Calculateur public (v2) -->
-<section class="section" id="calculateur">
+<!-- Configurateur visuel -->
+<section class="section section--alt" id="calculateur">
     <div class="container">
         <div class="section__header">
-            <span class="section__badge">Estimez votre commande</span>
-            <h2 class="section__title">Calculateur de prix</h2>
-            <p class="section__subtitle">Sélectionnez vos boîtes, choisissez vos options et obtenez une estimation instantanée.</p>
+            <span class="section__badge">Composez votre commande</span>
+            <h2 class="section__title">Configurateur</h2>
+            <p class="section__subtitle">Choisissez vos boîtes, ajustez les quantités, décidez si on les sertit. Le total se met à jour en temps réel — aucun engagement, juste une estimation à emporter.</p>
         </div>
         <div class="calc-wrap">
             <div class="calc-products" id="calcProducts"></div>
-            <div class="calc-sidebar" id="calcSidebar">
+            <aside class="calc-sidebar" id="calcSidebar">
                 <div class="calc-summary" id="calcSummary">
-                    <h3 class="calc-summary__title">Votre estimation</h3>
+                    <h3 class="calc-summary__title">Votre commande</h3>
                     <div class="calc-summary__items" id="calcItems">
-                        <p class="calc-summary__empty">Ajoutez des boîtes pour voir l'estimation</p>
+                        <p class="calc-summary__empty">Ajoutez des boîtes pour voir<br>votre estimation —</p>
                     </div>
                     <div class="calc-summary__total">
-                        <span class="calc-summary__total-label">Total estimé</span>
+                        <span class="calc-summary__total-label">Total</span>
                         <span class="calc-summary__total-value" id="calcTotal">0,00 €</span>
-                        <span class="calc-summary__count" id="calcCount"></span>
+                        <span class="calc-summary__count" id="calcCount">— aucune boîte choisie —</span>
                     </div>
-                    <p class="calc-summary__note">Hors frais de déplacement (0 à 50 €)</p>
-                    <button class="calc-summary__reset" id="calcReset" style="display:none;">Réinitialiser</button>
+                    <p class="calc-summary__note">Ceci est une estimation. Le déplacement (0 à 50 €) sera ajouté selon votre localisation. Aucun engagement à ce stade.</p>
+                    <button class="calc-summary__reset" id="calcReset" style="display:none;">— Tout réinitialiser —</button>
                 </div>
                 <a href="tel:0624782424" class="btn btn--primary btn--lg btn--block" style="margin-top:16px;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                    Commander : 06 24 78 24 24
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    Appeler · 06 24 78 24 24
                 </a>
-                <a href="#contact" class="btn btn--outline btn--block" style="margin-top:8px;">Envoyer un message</a>
-            </div>
+                <a href="#contact" class="btn btn--outline btn--block" style="margin-top:10px;">Envoyer par mail</a>
+            </aside>
         </div>
     </div>
     <!-- Mobile floating bar -->
@@ -333,7 +344,7 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
                 06 24 78 24 24
             </a>
-            <a href="#contact" class="btn btn--outline btn--lg" style="border-color:#fff;color:#fff;">Envoyer un message</a>
+            <a href="#contact" class="btn btn--outline btn--lg">Envoyer un message</a>
         </div>
     </div>
 </section>
@@ -436,7 +447,7 @@
 <footer class="footer" role="contentinfo">
     <div class="container">
         <p class="footer__brand"><span>Sertissage</span> à Domicile</p>
-        <p class="footer__copy">&copy; 2025 Sertissage à Domicile. Tous droits réservés.</p>
+        <p class="footer__copy">&copy; 2026 Sertissage à Domicile · Tous droits réservés · Hautes-Pyrénées (65)</p>
         <div class="footer__links">
             <a href="#services" class="footer__link">Services</a>
             <a href="#tarifs" class="footer__link">Tarifs</a>
@@ -548,18 +559,18 @@
         });
     }
 
-    // --- Public Calculator (v2) ---
+    // --- Public Calculator (v2 \u2014 visuel) ---
     var calcProducts = [
-        { id: '55-1-4', name: '55 - 1/4', height: '10 cm', weight: '210 gr', price: 0.80, sealedPrice: 1.10, hasOf: false },
-        { id: '73-1-6', name: '73 - 1/6', height: '4,1 cm', weight: '140 gr', price: 0.60, sealedPrice: 0.90, hasOf: true },
-        { id: '73-1-2', name: '73 - 1/2', height: '11 cm', weight: '425 gr', price: 1.00, sealedPrice: 1.30, hasOf: true },
-        { id: '83-1-4', name: '83 - 1/4', height: '4,7 cm', weight: '212 gr', price: 0.60, sealedPrice: 0.90, hasOf: true },
-        { id: '83-1-3', name: '83 - 1/3', height: '6 cm', weight: '280 gr', price: 0.70, sealedPrice: 1.00, hasOf: true },
-        { id: '99-5-4', name: '99 - 5/4', height: '14,5 cm', weight: '1060 gr', price: 1.80, sealedPrice: 2.10, hasOf: true },
-        { id: '99-4-4', name: '99 - 4/4', height: '11,8 cm', weight: '850 gr', price: 1.30, sealedPrice: 1.60, hasOf: true },
-        { id: '99-1-2', name: '99 - 1/2', height: '6,4 cm', weight: '425 gr', price: 1.00, sealedPrice: 1.30, hasOf: true },
-        { id: '99-1-3', name: '99 - 1/3', height: '5,2 cm', weight: '345 gr', price: 0.80, sealedPrice: 1.10, hasOf: true },
-        { id: '100-7-5', name: '100 - 7/5', height: '16 cm', weight: '1,2 kg', price: 1.90, sealedPrice: 2.20, hasOf: false }
+        { id: '73-1-6',  diam: 73,  hCm: 4.1,  name: '73 - 1/6',  label: '1/6', height: '4,1 cm', weight: '140 gr',  price: 0.60, sealedPrice: 0.90, hasOf: true },
+        { id: '83-1-4',  diam: 83,  hCm: 4.7,  name: '83 - 1/4',  label: '1/4', height: '4,7 cm', weight: '212 gr',  price: 0.60, sealedPrice: 0.90, hasOf: true },
+        { id: '99-1-3',  diam: 99,  hCm: 5.2,  name: '99 - 1/3',  label: '1/3', height: '5,2 cm', weight: '345 gr',  price: 0.80, sealedPrice: 1.10, hasOf: true },
+        { id: '83-1-3',  diam: 83,  hCm: 6.0,  name: '83 - 1/3',  label: '1/3', height: '6 cm',   weight: '280 gr',  price: 0.70, sealedPrice: 1.00, hasOf: true },
+        { id: '99-1-2',  diam: 99,  hCm: 6.4,  name: '99 - 1/2',  label: '1/2', height: '6,4 cm', weight: '425 gr',  price: 1.00, sealedPrice: 1.30, hasOf: true },
+        { id: '55-1-4',  diam: 55,  hCm: 10,   name: '55 - 1/4',  label: '1/4', height: '10 cm',  weight: '210 gr',  price: 0.80, sealedPrice: 1.10, hasOf: false },
+        { id: '73-1-2',  diam: 73,  hCm: 11,   name: '73 - 1/2',  label: '1/2', height: '11 cm',  weight: '425 gr',  price: 1.00, sealedPrice: 1.30, hasOf: true },
+        { id: '99-4-4',  diam: 99,  hCm: 11.8, name: '99 - 4/4',  label: '4/4', height: '11,8 cm',weight: '850 gr',  price: 1.30, sealedPrice: 1.60, hasOf: true },
+        { id: '99-5-4',  diam: 99,  hCm: 14.5, name: '99 - 5/4',  label: '5/4', height: '14,5 cm',weight: '1060 gr', price: 1.80, sealedPrice: 2.10, hasOf: true },
+        { id: '100-7-5', diam: 100, hCm: 16,   name: '100 - 7/5', label: '7/5', height: '16 cm',  weight: '1,2 kg',  price: 1.90, sealedPrice: 2.20, hasOf: false }
     ];
     var calcCart = {};
 
@@ -577,6 +588,10 @@
         return of ? product.sealedPrice + 0.10 : product.sealedPrice;
     }
 
+    // Scale shapes proportionally \u2014 diameter 55..100 -> width 26..62 px ; height 4..16 cm -> height 28..96 px
+    function calcDiamPx(d) { return Math.round(26 + (d - 55) / (100 - 55) * (62 - 26)); }
+    function calcHeightPx(h) { return Math.round(28 + (h - 4) / (16 - 4) * (96 - 28)); }
+
     function renderCalcProducts() {
         var container = document.getElementById('calcProducts');
         while (container.firstChild) container.removeChild(container.firstChild);
@@ -593,21 +608,30 @@
             var badge = calcEl('div', 'calc-card__badge', isActive ? String(ci.qty) : '');
             card.appendChild(badge);
 
+            // Visual: stylized can
+            var viz = calcEl('div', 'calc-card__viz');
+            var shape = calcEl('div', 'calc-card__shape');
+            shape.style.width = calcDiamPx(p.diam) + 'px';
+            shape.style.height = calcHeightPx(p.hCm) + 'px';
+            var band = calcEl('div', 'calc-card__band', '\u2300' + p.diam + '\u00B7' + p.label);
+            shape.appendChild(band);
+            viz.appendChild(shape);
+            card.appendChild(viz);
+
             // Header
             var header = calcEl('div', 'calc-card__header');
-            header.appendChild(calcEl('div', 'calc-card__name', p.name));
+            header.appendChild(calcEl('div', 'calc-card__name', '\u2300 ' + p.diam + ' \u00B7 ' + p.label));
             header.appendChild(calcEl('div', 'calc-card__specs', p.height + ' \u00B7 ' + p.weight));
             card.appendChild(header);
 
             // Segmented control
             var seg = calcEl('div', 'calc-seg');
             seg.dataset.id = p.id;
-            seg.dataset.pos = ci.type === 'boite' ? '0' : '1';
             seg.appendChild(calcEl('div', 'calc-seg__pill'));
 
             var opt0 = calcEl('div', 'calc-seg__option' + (ci.type === 'boite' ? ' active' : ''));
             opt0.dataset.type = 'boite';
-            opt0.appendChild(calcEl('div', 'calc-seg__option-label', 'Bo\u00eete seule'));
+            opt0.appendChild(calcEl('div', 'calc-seg__option-label', 'Bo\u00eete'));
             opt0.appendChild(calcEl('div', 'calc-seg__option-price', calcFmt(p.price)));
             seg.appendChild(opt0);
 
@@ -633,8 +657,8 @@
                 ofBox.appendChild(svg);
                 ofRow.appendChild(ofBox);
 
-                ofRow.appendChild(calcEl('span', 'calc-of__text', 'Ouverture facile'));
-                ofRow.appendChild(calcEl('span', 'calc-of__price', '+0,10 \u20AC/u'));
+                ofRow.appendChild(calcEl('span', 'calc-of__text', 'Couvercle facile'));
+                ofRow.appendChild(calcEl('span', 'calc-of__price', '+0,10 \u20AC'));
                 card.appendChild(ofRow);
             }
 
@@ -679,6 +703,32 @@
         });
     }
 
+    // Fly animation: clone the can shape and animate to receipt header
+    function calcFlyTo(card) {
+        var shape = card.querySelector('.calc-card__shape');
+        if (!shape) return;
+        var rect = shape.getBoundingClientRect();
+        var target = document.querySelector('#calcSummary .calc-summary__title');
+        if (!target) return;
+        var tRect = target.getBoundingClientRect();
+        var flyer = shape.cloneNode(true);
+        flyer.classList.add('flyer');
+        flyer.style.position = 'fixed';
+        flyer.style.left = rect.left + 'px';
+        flyer.style.top = rect.top + 'px';
+        flyer.style.width = rect.width + 'px';
+        flyer.style.height = rect.height + 'px';
+        flyer.style.margin = '0';
+        document.body.appendChild(flyer);
+        requestAnimationFrame(function() {
+            var dx = tRect.left + tRect.width / 2 - rect.left - rect.width / 2;
+            var dy = tRect.top + tRect.height / 2 - rect.top - rect.height / 2;
+            flyer.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(.3) rotate(15deg)';
+            flyer.style.opacity = '0';
+        });
+        setTimeout(function() { flyer.remove(); }, 600);
+    }
+
     function updateCalcSummary() {
         var itemsEl = document.getElementById('calcItems');
         var totalEl = document.getElementById('calcTotal');
@@ -707,10 +757,10 @@
 
                     var line = calcEl('div', 'calc-summary__line');
                     var info = calcEl('div', 'calc-summary__line-info');
-                    info.appendChild(document.createTextNode(product.name + ' \u00D7' + ci.qty));
+                    info.appendChild(document.createTextNode('\u2300' + product.diam + ' \u00B7 ' + product.label + ' \u00D7' + ci.qty));
                     var detail = calcEl('span', 'calc-summary__line-detail');
                     var label = ci.type === 'boite' ? 'Bo\u00eete' : 'Sertie';
-                    if (ci.of && ci.type === 'sertie') label += ' + OF';
+                    if (ci.of && ci.type === 'sertie') label += ' + couvercle facile';
                     detail.textContent = label + ' \u00B7 ' + calcFmt(unit) + '/u';
                     info.appendChild(detail);
                     line.appendChild(info);
@@ -721,7 +771,11 @@
         });
 
         if (!hasItems) {
-            itemsEl.appendChild(calcEl('p', 'calc-summary__empty', 'Ajoutez des bo\u00eetes pour voir l\u2019estimation'));
+            var empty = calcEl('p', 'calc-summary__empty');
+            empty.appendChild(document.createTextNode('Ajoutez des bo\u00eetes pour voir'));
+            empty.appendChild(document.createElement('br'));
+            empty.appendChild(document.createTextNode('votre estimation \u2014'));
+            itemsEl.appendChild(empty);
         }
 
         totalEl.textContent = calcFmt(total);
@@ -729,7 +783,12 @@
         void totalEl.offsetWidth;
         if (hasItems) totalEl.classList.add('calc-bump');
 
-        countEl.textContent = hasItems ? totalQty + ' bo\u00eete' + (totalQty > 1 ? 's' : '') : '';
+        if (hasItems) {
+            var types = Object.keys(calcCart).filter(function(k) { return calcCart[k].qty > 0; }).length;
+            countEl.textContent = '\u00ab ' + totalQty + ' bo\u00eete' + (totalQty > 1 ? 's' : '') + ' sur ' + types + ' format' + (types > 1 ? 's' : '') + ' \u00bb';
+        } else {
+            countEl.textContent = '\u2014 aucune bo\u00eete choisie \u2014';
+        }
         resetBtn.style.display = hasItems ? '' : 'none';
 
         // Mobile bottom bar
@@ -773,9 +832,14 @@
             var qtyBtn = e.target.closest('.calc-qty__btn');
             if (qtyBtn) {
                 var pid3 = qtyBtn.dataset.id;
+                var wasZero3 = !calcCart[pid3] || calcCart[pid3].qty === 0;
                 if (!calcCart[pid3]) calcCart[pid3] = { qty: 0, type: 'sertie', of: false };
-                if (qtyBtn.dataset.action === 'plus') calcCart[pid3].qty += 1;
-                else calcCart[pid3].qty -= 1;
+                if (qtyBtn.dataset.action === 'plus') {
+                    calcCart[pid3].qty += 1;
+                    if (wasZero3) calcFlyTo(qtyBtn.closest('.calc-card'));
+                } else {
+                    calcCart[pid3].qty -= 1;
+                }
                 if (calcCart[pid3].qty <= 0) delete calcCart[pid3];
                 renderCalcProducts();
                 updateCalcSummary();
@@ -785,8 +849,10 @@
             if (fastBtn) {
                 var pid4 = fastBtn.dataset.id;
                 var add = parseInt(fastBtn.dataset.add);
+                var wasZero4 = !calcCart[pid4] || calcCart[pid4].qty === 0;
                 if (!calcCart[pid4]) calcCart[pid4] = { qty: 0, type: 'sertie', of: false };
                 calcCart[pid4].qty += add;
+                if (wasZero4) calcFlyTo(fastBtn.closest('.calc-card'));
                 renderCalcProducts();
                 updateCalcSummary();
                 return;
