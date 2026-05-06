@@ -767,21 +767,6 @@ input, textarea, select {
   overflow-x: auto;
   position: relative;
 }
-.pricing-wrap::before {
-  content: "Catalogue · Mai 2026";
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  background: var(--ink);
-  color: var(--bone);
-  font-family: var(--ff-sans);
-  font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  padding: 6px 12px;
-  text-transform: uppercase;
-  z-index: 1;
-}
 .pricing-table {
   width: 100%;
   border-collapse: collapse;
@@ -847,6 +832,76 @@ input, textarea, select {
   gap: 32px;
   align-items: start;
 }
+.calc-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Global toggles (Service + Couvercles) */
+.calc-toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.calc-toggle {
+  background: var(--bone);
+  border: 2px solid var(--ink);
+  padding: 14px 16px;
+}
+.calc-toggle__label {
+  display: block;
+  font-family: var(--ff-sans);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 10px;
+}
+.calc-toggle__group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1.5px solid var(--ink);
+}
+.calc-toggle__opt {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: var(--ff-sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  transition: var(--transition);
+  border-right: 1.5px dashed var(--line);
+  text-align: center;
+  line-height: 1.2;
+}
+.calc-toggle__opt:last-child {
+  border-right: 0;
+}
+.calc-toggle__opt:hover {
+  background: var(--paper-2);
+}
+.calc-toggle__opt.active {
+  background: var(--red-700);
+  color: var(--bone);
+}
+.calc-toggle__opt.active + .calc-toggle__opt {
+  border-left: 0;
+}
+.calc-toggle__opt small {
+  display: inline;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-left: 4px;
+}
+
 .calc-products {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -860,7 +915,7 @@ input, textarea, select {
   appearance: none;
   border: 0;
   background: transparent;
-  padding: 18px 12px 20px;
+  padding: 16px 10px 14px;
   cursor: default;
   display: flex;
   flex-direction: column;
@@ -874,9 +929,6 @@ input, textarea, select {
 }
 .calc-card:nth-child(5n) {
   border-right: 0;
-}
-.calc-card:nth-last-child(-n+5):not(:nth-child(-n+5)) {
-  /* keep dashed bottom on penultimate row */
 }
 .calc-card:hover {
   background: var(--paper);
@@ -917,7 +969,10 @@ input, textarea, select {
 
 .calc-card__header {
   text-align: center;
-  margin-top: 4px;
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 .calc-card__name {
   font-family: var(--ff-display);
@@ -927,7 +982,6 @@ input, textarea, select {
   letter-spacing: 0.02em;
   line-height: 1.1;
   color: var(--ink);
-  margin-bottom: 3px;
 }
 .calc-card__specs {
   font-family: var(--ff-sans);
@@ -935,6 +989,14 @@ input, textarea, select {
   font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ash);
+}
+.calc-card__unit {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--red-700);
+  letter-spacing: 0.02em;
+  margin-top: 2px;
 }
 
 /* Visual: stylized can */
@@ -993,131 +1055,18 @@ input, textarea, select {
   line-height: 1;
 }
 
-/* Segmented control: Boîte / Sertie */
-.calc-seg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  border: 1.5px solid var(--ink);
-  background: var(--bone);
-  width: 100%;
-  margin-top: 6px;
-  position: relative;
-}
-.calc-seg__pill {
-  display: none;
-}
-.calc-seg__option {
-  padding: 8px 6px;
-  cursor: pointer;
-  text-align: center;
-  border-right: 1px dashed var(--line);
-  font-family: var(--ff-sans);
-  font-weight: 600;
-  background: transparent;
-  color: var(--ink);
-  transition: var(--transition);
-}
-.calc-seg__option:last-child {
-  border-right: 0;
-}
-.calc-seg__option:hover {
-  background: var(--paper-2);
-}
-.calc-seg__option.active {
-  background: var(--ink);
-  color: var(--bone);
-}
-.calc-seg__option-label {
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 2px;
-}
-.calc-seg__option-price {
-  font-family: var(--ff-display);
-  font-weight: 700;
-  font-size: 12px;
-}
-
-/* Easy lid checkbox */
-.calc-of {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-  cursor: pointer;
-  font-family: var(--ff-sans);
-  font-weight: 600;
-  width: 100%;
-  padding: 6px 4px;
-  border: 1.5px dashed var(--line);
-  background: transparent;
-  transition: var(--transition);
-}
-.calc-of:hover:not(.disabled) {
-  background: var(--paper-2);
-}
-.calc-of.disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.calc-of__box {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid var(--ink);
-  background: var(--bone);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.calc-of__box svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: var(--bone);
-  stroke-width: 3;
-  opacity: 0;
-}
-.calc-of__box.checked {
-  background: var(--red-700);
-  border-color: var(--ink);
-}
-.calc-of__box.checked svg {
-  opacity: 1;
-}
-.calc-of__text {
-  flex: 1;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-align: left;
-}
-.calc-of__price {
-  font-family: var(--ff-display);
-  font-weight: 700;
-  font-size: 11px;
-  color: var(--red-700);
-}
-
-/* Quantity controls */
-.calc-qty {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: auto;
-  width: 100%;
-}
+/* Quantity stepper — single row, no fast buttons */
 .calc-qty__stepper {
   display: flex;
   align-items: stretch;
   border: 1.5px solid var(--ink);
   background: var(--bone);
+  margin-top: auto;
+  width: 100%;
 }
 .calc-qty__btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -1127,6 +1076,7 @@ input, textarea, select {
   color: var(--ink);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 .calc-qty__btn:hover:not(:disabled) {
   background: var(--ink);
@@ -1150,28 +1100,7 @@ input, textarea, select {
   border-right: 1.5px solid var(--ink);
   width: 100%;
   min-width: 0;
-}
-.calc-qty__fast {
-  display: flex;
-  gap: 4px;
-}
-.calc-qty__fast-btn {
-  flex: 1;
-  background: transparent;
-  border: 1px dashed var(--line);
-  color: var(--ash);
-  font-family: var(--ff-sans);
-  font-weight: 700;
-  font-size: 10px;
-  padding: 4px;
-  cursor: pointer;
-  letter-spacing: 0.04em;
-  transition: var(--transition);
-}
-.calc-qty__fast-btn:hover {
-  background: var(--ink);
-  color: var(--bone);
-  border-color: var(--ink);
+  padding: 0;
 }
 
 /* Sidebar / Receipt */
@@ -2443,6 +2372,9 @@ body.config-page {
   }
   .calc-card:nth-child(2n) {
     border-right: 0;
+  }
+  .calc-toggles {
+    grid-template-columns: 1fr;
   }
   .calc-bottom-bar {
     display: block;

@@ -136,9 +136,9 @@
 <section class="hero">
     <div class="container hero__inner">
         <div class="hero__content">
-            <h1 class="hero__title">De la cocotte<br>à la <span>boîte scellée</span></h1>
+            <h1 class="hero__title">Du fait-maison<br>à la <span>boîte scellée</span></h1>
             <p class="hero__subtitle">
-                Service de sertissage à domicile certifié CTCPA dans les Hautes-Pyrénées. On vient chez vous avec la sertisseuse, le camion et trente ans de métier — vous remplissez, on scelle.
+                Service de sertissage à domicile certifié CTCPA dans les Hautes-Pyrénées. Pâté de chasse, terrine, légumes, plats mijotés — vous remplissez, on scelle. Le camion arrive avec la sertisseuse pro.
             </p>
             <div class="hero__actions">
                 <a href="#calculateur" class="btn btn--primary btn--lg">Estimer ma commande</a>
@@ -296,7 +296,25 @@
             <p class="section__subtitle">Choisissez vos boîtes, ajustez les quantités, décidez si on les sertit. Le total se met à jour en temps réel — aucun engagement, juste une estimation à emporter.</p>
         </div>
         <div class="calc-wrap">
-            <div class="calc-products" id="calcProducts"></div>
+            <div class="calc-main">
+                <div class="calc-toggles">
+                    <div class="calc-toggle" id="calcToggleService" data-key="service">
+                        <span class="calc-toggle__label">Service</span>
+                        <div class="calc-toggle__group">
+                            <button class="calc-toggle__opt active" type="button" data-value="sertie">Serti à domicile</button>
+                            <button class="calc-toggle__opt" type="button" data-value="boite">Boîtes vides</button>
+                        </div>
+                    </div>
+                    <div class="calc-toggle" id="calcToggleEasy" data-key="easy">
+                        <span class="calc-toggle__label">Couvercles</span>
+                        <div class="calc-toggle__group">
+                            <button class="calc-toggle__opt active" type="button" data-value="standard">Standard</button>
+                            <button class="calc-toggle__opt" type="button" data-value="facile">Ouverture facile <small>+0,10€</small></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="calc-products" id="calcProducts"></div>
+            </div>
             <aside class="calc-sidebar" id="calcSidebar">
                 <div class="calc-summary" id="calcSummary">
                     <h3 class="calc-summary__title">Votre commande</h3>
@@ -573,6 +591,7 @@
         { id: '100-7-5', diam: 100, hCm: 16,   name: '100 - 7/5', label: '7/5', height: '16 cm',  weight: '1,2 kg',  price: 1.90, sealedPrice: 2.20, hasOf: false }
     ];
     var calcCart = {};
+    var calcState = { service: 'sertie', easy: 'standard' };
 
     function calcFmt(p) { return p.toFixed(2).replace('.', ',') + ' \u20AC'; }
 
@@ -583,9 +602,10 @@
         return e;
     }
 
-    function calcUnitPrice(product, type, of) {
-        if (type === 'boite') return product.price;
-        return of ? product.sealedPrice + 0.10 : product.sealedPrice;
+    function calcUnitPrice(product) {
+        var base = calcState.service === 'boite' ? product.price : product.sealedPrice;
+        if (calcState.easy === 'facile' && product.hasOf && calcState.service === 'sertie') base += 0.10;
+        return base;
     }
 
     // Scale shapes proportionally \u2014 diameter 55..100 -> width 26..62 px ; height 4..16 cm -> height 28..96 px
@@ -597,15 +617,14 @@
         while (container.firstChild) container.removeChild(container.firstChild);
 
         calcProducts.forEach(function(p) {
-            var ci = calcCart[p.id] || { qty: 0, type: 'sertie', of: false };
-            var isActive = ci.qty > 0;
+            var qty = calcCart[p.id] || 0;
+            var isActive = qty > 0;
+            var unitPrice = calcUnitPrice(p);
 
-            // Card
             var card = calcEl('div', 'calc-card' + (isActive ? ' active' : ''));
             card.dataset.id = p.id;
 
-            // Badge
-            var badge = calcEl('div', 'calc-card__badge', isActive ? String(ci.qty) : '');
+            var badge = calcEl('div', 'calc-card__badge', isActive ? String(qty) : '');
             card.appendChild(badge);
 
             // Visual: stylized can
@@ -618,59 +637,23 @@
             viz.appendChild(shape);
             card.appendChild(viz);
 
-            // Header
+            // Compact header: name + dim/poids + price unit
             var header = calcEl('div', 'calc-card__header');
             header.appendChild(calcEl('div', 'calc-card__name', '\u2300 ' + p.diam + ' \u00B7 ' + p.label));
             header.appendChild(calcEl('div', 'calc-card__specs', p.height + ' \u00B7 ' + p.weight));
+            var priceEl = calcEl('div', 'calc-card__unit', calcFmt(unitPrice) + ' /u');
+            header.appendChild(priceEl);
             card.appendChild(header);
 
-            // Segmented control
-            var seg = calcEl('div', 'calc-seg');
-            seg.dataset.id = p.id;
-            seg.appendChild(calcEl('div', 'calc-seg__pill'));
-
-            var opt0 = calcEl('div', 'calc-seg__option' + (ci.type === 'boite' ? ' active' : ''));
-            opt0.dataset.type = 'boite';
-            opt0.appendChild(calcEl('div', 'calc-seg__option-label', 'Bo\u00eete'));
-            opt0.appendChild(calcEl('div', 'calc-seg__option-price', calcFmt(p.price)));
-            seg.appendChild(opt0);
-
-            var opt1 = calcEl('div', 'calc-seg__option' + (ci.type === 'sertie' ? ' active' : ''));
-            opt1.dataset.type = 'sertie';
-            opt1.appendChild(calcEl('div', 'calc-seg__option-label', 'Sertie'));
-            opt1.appendChild(calcEl('div', 'calc-seg__option-price', calcFmt(p.sealedPrice)));
-            seg.appendChild(opt1);
-
-            card.appendChild(seg);
-
-            // Ouverture facile
-            if (p.hasOf) {
-                var ofRow = calcEl('div', 'calc-of' + (ci.type === 'boite' ? ' disabled' : ''));
-                ofRow.dataset.id = p.id;
-
-                var ofBox = calcEl('div', 'calc-of__box' + (ci.of && ci.type === 'sertie' ? ' checked' : ''));
-                var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                svg.setAttribute('viewBox', '0 0 24 24');
-                var poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-                poly.setAttribute('points', '20 6 9 17 4 12');
-                svg.appendChild(poly);
-                ofBox.appendChild(svg);
-                ofRow.appendChild(ofBox);
-
-                ofRow.appendChild(calcEl('span', 'calc-of__text', 'Couvercle facile'));
-                ofRow.appendChild(calcEl('span', 'calc-of__price', '+0,10 \u20AC'));
-                card.appendChild(ofRow);
-            }
-
-            // Quantity controls
-            var qtyRow = calcEl('div', 'calc-qty');
+            // Quantity stepper (single row, no fast buttons)
             var stepper = calcEl('div', 'calc-qty__stepper');
-
             var minusBtn = calcEl('button', 'calc-qty__btn');
+            minusBtn.type = 'button';
             minusBtn.textContent = '\u2212';
             minusBtn.dataset.id = p.id;
             minusBtn.dataset.action = 'minus';
-            if (ci.qty === 0) minusBtn.disabled = true;
+            minusBtn.setAttribute('aria-label', 'Retirer une bo\u00eete');
+            if (qty === 0) minusBtn.disabled = true;
             stepper.appendChild(minusBtn);
 
             var input = document.createElement('input');
@@ -678,27 +661,20 @@
             input.inputMode = 'numeric';
             input.pattern = '[0-9]*';
             input.className = 'calc-qty__input';
-            input.value = ci.qty;
+            input.value = qty;
             input.dataset.id = p.id;
+            input.setAttribute('aria-label', 'Quantit\u00E9 \u2300 ' + p.diam + ' \u00B7 ' + p.label);
             stepper.appendChild(input);
 
             var plusBtn = calcEl('button', 'calc-qty__btn');
+            plusBtn.type = 'button';
             plusBtn.textContent = '+';
             plusBtn.dataset.id = p.id;
             plusBtn.dataset.action = 'plus';
+            plusBtn.setAttribute('aria-label', 'Ajouter une bo\u00eete');
             stepper.appendChild(plusBtn);
-            qtyRow.appendChild(stepper);
+            card.appendChild(stepper);
 
-            var fast = calcEl('div', 'calc-qty__fast');
-            [10, 50].forEach(function(n) {
-                var btn = calcEl('button', 'calc-qty__fast-btn', '+' + n);
-                btn.dataset.id = p.id;
-                btn.dataset.add = String(n);
-                fast.appendChild(btn);
-            });
-            qtyRow.appendChild(fast);
-
-            card.appendChild(qtyRow);
             container.appendChild(card);
         });
     }
@@ -745,23 +721,21 @@
         var hasItems = false;
 
         Object.keys(calcCart).forEach(function(pid) {
-            var ci = calcCart[pid];
-            if (ci.qty > 0) {
+            var qty = calcCart[pid];
+            if (qty > 0) {
                 hasItems = true;
                 var product = calcProducts.find(function(p) { return p.id === pid; });
                 if (product) {
-                    totalQty += ci.qty;
-                    var unit = calcUnitPrice(product, ci.type, ci.of);
-                    var linePrice = unit * ci.qty;
+                    totalQty += qty;
+                    var unit = calcUnitPrice(product);
+                    var linePrice = unit * qty;
                     total += linePrice;
 
                     var line = calcEl('div', 'calc-summary__line');
                     var info = calcEl('div', 'calc-summary__line-info');
-                    info.appendChild(document.createTextNode('\u2300' + product.diam + ' \u00B7 ' + product.label + ' \u00D7' + ci.qty));
+                    info.appendChild(document.createTextNode('\u2300' + product.diam + ' \u00B7 ' + product.label + ' \u00D7' + qty));
                     var detail = calcEl('span', 'calc-summary__line-detail');
-                    var label = ci.type === 'boite' ? 'Bo\u00eete' : 'Sertie';
-                    if (ci.of && ci.type === 'sertie') label += ' + couvercle facile';
-                    detail.textContent = label + ' \u00B7 ' + calcFmt(unit) + '/u';
+                    detail.textContent = calcFmt(unit) + '/u';
                     info.appendChild(detail);
                     line.appendChild(info);
                     line.appendChild(calcEl('span', 'calc-summary__line-price', calcFmt(linePrice)));
@@ -784,7 +758,7 @@
         if (hasItems) totalEl.classList.add('calc-bump');
 
         if (hasItems) {
-            var types = Object.keys(calcCart).filter(function(k) { return calcCart[k].qty > 0; }).length;
+            var types = Object.keys(calcCart).filter(function(k) { return calcCart[k] > 0; }).length;
             countEl.textContent = '\u00ab ' + totalQty + ' bo\u00eete' + (totalQty > 1 ? 's' : '') + ' sur ' + types + ' format' + (types > 1 ? 's' : '') + ' \u00bb';
         } else {
             countEl.textContent = '\u2014 aucune bo\u00eete choisie \u2014';
@@ -804,59 +778,24 @@
         document.body.classList.toggle('calc-has-items', hasItems);
     }
 
-    // Event delegation
+    // Event delegation — quantity stepper + input
     var calcContainer = document.getElementById('calcProducts');
     if (calcContainer) {
         calcContainer.addEventListener('click', function(e) {
-            var segOpt = e.target.closest('.calc-seg__option');
-            if (segOpt) {
-                var seg = segOpt.closest('.calc-seg');
-                var pid = seg.dataset.id;
-                var type = segOpt.dataset.type;
-                if (!calcCart[pid]) calcCart[pid] = { qty: 0, type: type, of: false };
-                calcCart[pid].type = type;
-                if (type === 'boite') calcCart[pid].of = false;
-                renderCalcProducts();
-                updateCalcSummary();
-                return;
-            }
-            var ofRow = e.target.closest('.calc-of');
-            if (ofRow && !ofRow.classList.contains('disabled')) {
-                var pid2 = ofRow.dataset.id;
-                if (!calcCart[pid2]) calcCart[pid2] = { qty: 0, type: 'sertie', of: false };
-                calcCart[pid2].of = !calcCart[pid2].of;
-                renderCalcProducts();
-                updateCalcSummary();
-                return;
-            }
             var qtyBtn = e.target.closest('.calc-qty__btn');
-            if (qtyBtn) {
-                var pid3 = qtyBtn.dataset.id;
-                var wasZero3 = !calcCart[pid3] || calcCart[pid3].qty === 0;
-                if (!calcCart[pid3]) calcCart[pid3] = { qty: 0, type: 'sertie', of: false };
-                if (qtyBtn.dataset.action === 'plus') {
-                    calcCart[pid3].qty += 1;
-                    if (wasZero3) calcFlyTo(qtyBtn.closest('.calc-card'));
-                } else {
-                    calcCart[pid3].qty -= 1;
-                }
-                if (calcCart[pid3].qty <= 0) delete calcCart[pid3];
-                renderCalcProducts();
-                updateCalcSummary();
-                return;
+            if (!qtyBtn) return;
+            var pid = qtyBtn.dataset.id;
+            var wasZero = !calcCart[pid] || calcCart[pid] === 0;
+            var current = calcCart[pid] || 0;
+            if (qtyBtn.dataset.action === 'plus') {
+                calcCart[pid] = current + 1;
+                if (wasZero) calcFlyTo(qtyBtn.closest('.calc-card'));
+            } else {
+                calcCart[pid] = current - 1;
             }
-            var fastBtn = e.target.closest('.calc-qty__fast-btn');
-            if (fastBtn) {
-                var pid4 = fastBtn.dataset.id;
-                var add = parseInt(fastBtn.dataset.add);
-                var wasZero4 = !calcCart[pid4] || calcCart[pid4].qty === 0;
-                if (!calcCart[pid4]) calcCart[pid4] = { qty: 0, type: 'sertie', of: false };
-                calcCart[pid4].qty += add;
-                if (wasZero4) calcFlyTo(fastBtn.closest('.calc-card'));
-                renderCalcProducts();
-                updateCalcSummary();
-                return;
-            }
+            if (calcCart[pid] <= 0) delete calcCart[pid];
+            renderCalcProducts();
+            updateCalcSummary();
         });
 
         calcContainer.addEventListener('input', function(e) {
@@ -867,13 +806,10 @@
 
         calcContainer.addEventListener('change', function(e) {
             if (e.target.classList.contains('calc-qty__input')) {
-                var pid5 = e.target.dataset.id;
+                var pid = e.target.dataset.id;
                 var val = parseInt(e.target.value) || 0;
-                if (val <= 0) { delete calcCart[pid5]; }
-                else {
-                    if (!calcCart[pid5]) calcCart[pid5] = { qty: val, type: 'sertie', of: false };
-                    else calcCart[pid5].qty = val;
-                }
+                if (val <= 0) delete calcCart[pid];
+                else calcCart[pid] = val;
                 renderCalcProducts();
                 updateCalcSummary();
             }
@@ -886,6 +822,23 @@
         calcContainer.addEventListener('keydown', function(e) {
             if (e.target.classList.contains('calc-qty__input') && e.key === 'Enter') e.target.blur();
         });
+
+        // Global toggles (service + couvercles)
+        function wireToggle(id, key) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('click', function(e) {
+                var btn = e.target.closest('.calc-toggle__opt');
+                if (!btn) return;
+                el.querySelectorAll('.calc-toggle__opt').forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                calcState[key] = btn.dataset.value;
+                renderCalcProducts();
+                updateCalcSummary();
+            });
+        }
+        wireToggle('calcToggleService', 'service');
+        wireToggle('calcToggleEasy', 'easy');
 
         document.getElementById('calcReset').addEventListener('click', function() {
             calcCart = {};
